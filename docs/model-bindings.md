@@ -29,6 +29,29 @@ Examples use paths relative to the repository and a sample input supplied by
 the caller. Use absolute library and weight paths when the working directory
 varies.
 
+## Choose which model to load
+
+Create one detector for the mode your application needs.
+
+| Mode | Person weights | Address weights | Returned classes |
+|---|---|---|---|
+| AG-RuFIFIO only | `models/person-fi-fio-v2.bin` | Omit | `PERSON` |
+| AG-RuAddr only | Omit | `models/AG-RuAddr.bin` | `ADDRESS` |
+| Both models | `models/person-fi-fio-v2.bin` | `models/AG-RuAddr.bin` | `PERSON`, `ADDRESS` |
+
+Use the appropriate call from the table below after the language-specific setup.
+`fio` and `addr` refer to the two files above. `library` is the compiled NativeAOT
+library. In Rust, both weight paths are `&Path`. In Go, they are strings.
+
+| Adapter | AG-RuFIFIO only | AG-RuAddr only | Both models |
+|---|---|---|---|
+| Rust | `runtime.open_files(Some(fio), None)?` | `runtime.open_files(None, Some(addr))?` | `runtime.open_files(Some(fio), Some(addr))?` |
+| Go | `runtime.OpenFiles(fio, "")` | `runtime.OpenFiles("", addr)` | `runtime.OpenFiles(fio, addr)` |
+| Python | `Detector(library, person=fio)` | `Detector(library, address=addr)` | `Detector(library, person=fio, address=addr)` |
+
+A detector requires at least one model. This setting applies to the in-process
+model adapters. The CLI has its own masking configuration.
+
 ## Rust
 
 Add the crate as a path dependency in the host application's `Cargo.toml`.
