@@ -4,6 +4,8 @@
 
 A local .NET 10 library for masking JSON, log messages, CSV, TSV and XML. It provides a streaming CLI, a local UI, ONNX Runtime integration and a browser person detector using WebNN. Surname lists are external training inputs. Inference uses model weights, format rules and context.
 
+[Model bindings for Rust, Go and Python](docs/model-bindings.md)
+
 ## Install
 
 Use .NET SDK 10.0.102 or a compatible 10.0.1xx SDK.

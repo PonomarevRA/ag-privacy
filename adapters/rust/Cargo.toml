@@ -1,0 +1,10 @@
+[package]
+name = "ag-privacy-models"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.70"
+license = "MIT"
+description = "Local AG-RuFIFIO and AG-RuAddr model bindings"
+
+[lib]
+path = "src/lib.rs"

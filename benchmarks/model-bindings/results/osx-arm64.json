@@ -1,0 +1,681 @@
+{
+  "platform": "macOS-27.3-arm64-arm-64bit",
+  "machine": "arm64",
+  "warmup_per_run": 1024,
+  "fixture_records": 640,
+  "fixture_bytes": 70224,
+  "hashes": {
+    "person": "1198c79b828b00c5fa6685ee0090f6f6fcaaf7225aecab961cbf5c0cf07114de",
+    "address": "1a80863f721326e1a3f48c43c2d1a8e4048b4fd1681142002d6b0d3783a091ad",
+    "native": "e13ecad3035841acd72c5b8143470d78b127d9ad9236da222ff2f9acf8e9c7c0",
+    "fixture": "7e67b10add71601ad2af381f0b5c460614d8e08c4b3aa61221b99174aac9aad2",
+    "parity_fixture": "759e013c24ab4dc94bc95b1b0f724c709e2a7efb154ff3332fca91a3a4489629"
+  },
+  "parity": {
+    "person": {
+      "person": 321,
+      "address": 0,
+      "over_inline_capacity": 0,
+      "rows": 646,
+      "sha256": "c3b313980e89c7026db9b198d8fcf002402286d901cd49f0eb18644e4c5c0f00"
+    },
+    "address": {
+      "person": 0,
+      "address": 399,
+      "over_inline_capacity": 1,
+      "rows": 646,
+      "sha256": "dcd21e0e774b2fd2f4e90abbe305dbd29e3d0a803e2f1246693cba205b5ca6c8"
+    },
+    "both": {
+      "person": 321,
+      "address": 399,
+      "over_inline_capacity": 1,
+      "rows": 646,
+      "sha256": "40a3949999eb7ee36bd2893ee90a3f237eac3a34dd14162b585ea968bae2c6e2"
+    }
+  },
+  "benchmarks": {
+    "person": {
+      "managed": {
+        "saturation": [
+          {
+            "records": 12000,
+            "spans": 6000,
+            "rps": 31324.44319183797,
+            "service_ns": {
+              "50": 22334,
+              "95": 69459,
+              "99": 78917
+            },
+            "arrival_p99_ns": 381961250,
+            "peak_rss_bytes": 62144512
+          },
+          {
+            "records": 12000,
+            "spans": 6000,
+            "rps": 31688.188227838073,
+            "service_ns": {
+              "50": 21959,
+              "95": 69417,
+              "99": 78250
+            },
+            "arrival_p99_ns": 377539875,
+            "peak_rss_bytes": 62177280
+          },
+          {
+            "records": 12000,
+            "spans": 6000,
+            "rps": 33119.47124764153,
+            "service_ns": {
+              "50": 15292,
+              "95": 70375,
+              "99": 80375
+            },
+            "arrival_p99_ns": 360870125,
+            "peak_rss_bytes": 62291968
+          }
+        ],
+        "fixed_1000": {
+          "records": 3000,
+          "spans": 1500,
+          "rps": 999.8508972349498,
+          "service_ns": {
+            "50": 14334,
+            "95": 49542,
+            "99": 77083
+          },
+          "arrival_p99_ns": 1272500,
+          "peak_rss_bytes": 63488000
+        },
+        "median_rps": 31688.188227838073
+      },
+      "rust": {
+        "saturation": [
+          {
+            "records": 12000,
+            "spans": 6000,
+            "rps": 86562.41685499523,
+            "service_ns": {
+              "50": 11333,
+              "95": 14542,
+              "99": 17375
+            },
+            "arrival_p99_ns": 137233458,
+            "peak_rss_bytes": 21856256
+          },
+          {
+            "records": 12000,
+            "spans": 6000,
+            "rps": 86077.50203089106,
+            "service_ns": {
+              "50": 11416,
+              "95": 14708,
+              "99": 17500
+            },
+            "arrival_p99_ns": 138058791,
+            "peak_rss_bytes": 21872640
+          },
+          {
+            "records": 12000,
+            "spans": 6000,
+            "rps": 87885.4486414832,
+            "service_ns": {
+              "50": 11125,
+              "95": 14334,
+              "99": 16791
+            },
+            "arrival_p99_ns": 135153833,
+            "peak_rss_bytes": 21856256
+          }
+        ],
+        "fixed_1000": {
+          "records": 3000,
+          "spans": 1500,
+          "rps": 999.9288663936833,
+          "service_ns": {
+            "50": 17250,
+            "95": 26416,
+            "99": 51792
+          },
+          "arrival_p99_ns": 262708,
+          "peak_rss_bytes": 21544960
+        },
+        "median_rps": 86562.41685499523
+      },
+      "go": {
+        "saturation": [
+          {
+            "records": 12000,
+            "spans": 6000,
+            "rps": 85077.29499122739,
+            "service_ns": {
+              "50": 11417,
+              "95": 14708,
+              "99": 17291
+            },
+            "arrival_p99_ns": 139560667,
+            "peak_rss_bytes": 24494080
+          },
+          {
+            "records": 12000,
+            "spans": 6000,
+            "rps": 85836.5003365828,
+            "service_ns": {
+              "50": 11375,
+              "95": 14625,
+              "99": 17458
+            },
+            "arrival_p99_ns": 138413917,
+            "peak_rss_bytes": 24723456
+          },
+          {
+            "records": 12000,
+            "spans": 6000,
+            "rps": 85345.19274959303,
+            "service_ns": {
+              "50": 11375,
+              "95": 14667,
+              "99": 17333
+            },
+            "arrival_p99_ns": 139255417,
+            "peak_rss_bytes": 24444928
+          }
+        ],
+        "fixed_1000": {
+          "records": 3000,
+          "spans": 1500,
+          "rps": 999.9526272442843,
+          "service_ns": {
+            "50": 20416,
+            "95": 42875,
+            "99": 72416
+          },
+          "arrival_p99_ns": 415416,
+          "peak_rss_bytes": 21889024
+        },
+        "median_rps": 85345.19274959303
+      },
+      "python": {
+        "saturation": [
+          {
+            "records": 12000,
+            "spans": 6000,
+            "rps": 75162.30359933482,
+            "service_ns": {
+              "50": 12750,
+              "95": 16542,
+              "99": 19750
+            },
+            "arrival_p99_ns": 158099000,
+            "peak_rss_bytes": 34652160
+          },
+          {
+            "records": 12000,
+            "spans": 6000,
+            "rps": 75507.35420550825,
+            "service_ns": {
+              "50": 12584,
+              "95": 16291,
+              "99": 19792
+            },
+            "arrival_p99_ns": 157343083,
+            "peak_rss_bytes": 34471936
+          },
+          {
+            "records": 12000,
+            "spans": 6000,
+            "rps": 75107.59538576989,
+            "service_ns": {
+              "50": 12667,
+              "95": 16375,
+              "99": 19791
+            },
+            "arrival_p99_ns": 158184708,
+            "peak_rss_bytes": 34422784
+          }
+        ],
+        "fixed_1000": {
+          "records": 3000,
+          "spans": 1500,
+          "rps": 999.9259221546004,
+          "service_ns": {
+            "50": 22417,
+            "95": 55750,
+            "99": 86250
+          },
+          "arrival_p99_ns": 315625,
+          "peak_rss_bytes": 33112064
+        },
+        "median_rps": 75162.30359933482
+      }
+    },
+    "address": {
+      "managed": {
+        "saturation": [
+          {
+            "records": 12000,
+            "spans": 6488,
+            "rps": 31052.5655241479,
+            "service_ns": {
+              "50": 28375,
+              "95": 55917,
+              "99": 80458
+            },
+            "arrival_p99_ns": 383203375,
+            "peak_rss_bytes": 59916288
+          },
+          {
+            "records": 12000,
+            "spans": 6488,
+            "rps": 35367.50522039113,
+            "service_ns": {
+              "50": 20708,
+              "95": 65333,
+              "99": 77834
+            },
+            "arrival_p99_ns": 337851625,
+            "peak_rss_bytes": 59965440
+          },
+          {
+            "records": 12000,
+            "spans": 6488,
+            "rps": 36005.29724335163,
+            "service_ns": {
+              "50": 20500,
+              "95": 66875,
+              "99": 82500
+            },
+            "arrival_p99_ns": 331898959,
+            "peak_rss_bytes": 59867136
+          }
+        ],
+        "fixed_1000": {
+          "records": 3000,
+          "spans": 1622,
+          "rps": 999.9210755628918,
+          "service_ns": {
+            "50": 14875,
+            "95": 48791,
+            "99": 68500
+          },
+          "arrival_p99_ns": 1268917,
+          "peak_rss_bytes": 53280768
+        },
+        "median_rps": 35367.50522039113
+      },
+      "rust": {
+        "saturation": [
+          {
+            "records": 12000,
+            "spans": 6488,
+            "rps": 103953.89326041962,
+            "service_ns": {
+              "50": 10375,
+              "95": 15583,
+              "99": 17917
+            },
+            "arrival_p99_ns": 114305292,
+            "peak_rss_bytes": 21315584
+          },
+          {
+            "records": 12000,
+            "spans": 6488,
+            "rps": 103432.04059831712,
+            "service_ns": {
+              "50": 10292,
+              "95": 15625,
+              "99": 17875
+            },
+            "arrival_p99_ns": 114889416,
+            "peak_rss_bytes": 21594112
+          },
+          {
+            "records": 12000,
+            "spans": 6488,
+            "rps": 103449.20512130807,
+            "service_ns": {
+              "50": 10333,
+              "95": 15750,
+              "99": 18459
+            },
+            "arrival_p99_ns": 114801167,
+            "peak_rss_bytes": 21315584
+          }
+        ],
+        "fixed_1000": {
+          "records": 3000,
+          "spans": 1622,
+          "rps": 999.9231585717255,
+          "service_ns": {
+            "50": 17375,
+            "95": 42375,
+            "99": 69958
+          },
+          "arrival_p99_ns": 424958,
+          "peak_rss_bytes": 16793600
+        },
+        "median_rps": 103449.20512130807
+      },
+      "go": {
+        "saturation": [
+          {
+            "records": 12000,
+            "spans": 6488,
+            "rps": 98199.94107021537,
+            "service_ns": {
+              "50": 10750,
+              "95": 16209,
+              "99": 18792
+            },
+            "arrival_p99_ns": 120913916,
+            "peak_rss_bytes": 24150016
+          },
+          {
+            "records": 12000,
+            "spans": 6488,
+            "rps": 97676.18904236604,
+            "service_ns": {
+              "50": 10500,
+              "95": 16291,
+              "99": 18250
+            },
+            "arrival_p99_ns": 121672666,
+            "peak_rss_bytes": 24936448
+          },
+          {
+            "records": 12000,
+            "spans": 6488,
+            "rps": 97906.00193245235,
+            "service_ns": {
+              "50": 10500,
+              "95": 16666,
+              "99": 19542
+            },
+            "arrival_p99_ns": 121429208,
+            "peak_rss_bytes": 24281088
+          }
+        ],
+        "fixed_1000": {
+          "records": 3000,
+          "spans": 1622,
+          "rps": 999.9544604072823,
+          "service_ns": {
+            "50": 18333,
+            "95": 43250,
+            "99": 76084
+          },
+          "arrival_p99_ns": 538417,
+          "peak_rss_bytes": 17203200
+        },
+        "median_rps": 97906.00193245235
+      },
+      "python": {
+        "saturation": [
+          {
+            "records": 12000,
+            "spans": 6488,
+            "rps": 91156.54917342051,
+            "service_ns": {
+              "50": 11958,
+              "95": 17334,
+              "99": 19583
+            },
+            "arrival_p99_ns": 130345250,
+            "peak_rss_bytes": 33800192
+          },
+          {
+            "records": 12000,
+            "spans": 6488,
+            "rps": 90095.07846248995,
+            "service_ns": {
+              "50": 11917,
+              "95": 17458,
+              "99": 20667
+            },
+            "arrival_p99_ns": 131893500,
+            "peak_rss_bytes": 33947648
+          },
+          {
+            "records": 12000,
+            "spans": 6488,
+            "rps": 90311.37669345591,
+            "service_ns": {
+              "50": 12041,
+              "95": 17458,
+              "99": 19916
+            },
+            "arrival_p99_ns": 131592750,
+            "peak_rss_bytes": 33898496
+          }
+        ],
+        "fixed_1000": {
+          "records": 3000,
+          "spans": 1622,
+          "rps": 999.9245890205781,
+          "service_ns": {
+            "50": 19333,
+            "95": 40042,
+            "99": 64917
+          },
+          "arrival_p99_ns": 279125,
+          "peak_rss_bytes": 28360704
+        },
+        "median_rps": 90311.37669345591
+      }
+    },
+    "both": {
+      "managed": {
+        "saturation": [
+          {
+            "records": 12000,
+            "spans": 12488,
+            "rps": 17527.803182015792,
+            "service_ns": {
+              "50": 43000,
+              "95": 111583,
+              "99": 128041
+            },
+            "arrival_p99_ns": 681890250,
+            "peak_rss_bytes": 65159168
+          },
+          {
+            "records": 12000,
+            "spans": 12488,
+            "rps": 20023.1977088456,
+            "service_ns": {
+              "50": 27459,
+              "95": 112959,
+              "99": 135667
+            },
+            "arrival_p99_ns": 596670542,
+            "peak_rss_bytes": 67059712
+          },
+          {
+            "records": 12000,
+            "spans": 12488,
+            "rps": 20159.49801721005,
+            "service_ns": {
+              "50": 27000,
+              "95": 112375,
+              "99": 134042
+            },
+            "arrival_p99_ns": 592775709,
+            "peak_rss_bytes": 67092480
+          }
+        ],
+        "fixed_1000": {
+          "records": 3000,
+          "spans": 3122,
+          "rps": 999.7904882377104,
+          "service_ns": {
+            "50": 28125,
+            "95": 102833,
+            "99": 129500
+          },
+          "arrival_p99_ns": 1285000,
+          "peak_rss_bytes": 66502656
+        },
+        "median_rps": 20023.1977088456
+      },
+      "rust": {
+        "saturation": [
+          {
+            "records": 12000,
+            "spans": 12488,
+            "rps": 46134.88205569345,
+            "service_ns": {
+              "50": 21209,
+              "95": 27875,
+              "99": 32459
+            },
+            "arrival_p99_ns": 257609916,
+            "peak_rss_bytes": 22921216
+          },
+          {
+            "records": 12000,
+            "spans": 12488,
+            "rps": 45941.301373501345,
+            "service_ns": {
+              "50": 21208,
+              "95": 28041,
+              "99": 32333
+            },
+            "arrival_p99_ns": 258488292,
+            "peak_rss_bytes": 22937600
+          },
+          {
+            "records": 12000,
+            "spans": 12488,
+            "rps": 45716.745710602525,
+            "service_ns": {
+              "50": 21333,
+              "95": 28250,
+              "99": 32959
+            },
+            "arrival_p99_ns": 259865125,
+            "peak_rss_bytes": 22921216
+          }
+        ],
+        "fixed_1000": {
+          "records": 3000,
+          "spans": 3122,
+          "rps": 999.9212422032791,
+          "service_ns": {
+            "50": 35083,
+            "95": 65292,
+            "99": 117334
+          },
+          "arrival_p99_ns": 427000,
+          "peak_rss_bytes": 22544384
+        },
+        "median_rps": 45941.301373501345
+      },
+      "go": {
+        "saturation": [
+          {
+            "records": 12000,
+            "spans": 12488,
+            "rps": 40130.53016764449,
+            "service_ns": {
+              "50": 23708,
+              "95": 35625,
+              "99": 42625
+            },
+            "arrival_p99_ns": 295941416,
+            "peak_rss_bytes": 25378816
+          },
+          {
+            "records": 12000,
+            "spans": 12488,
+            "rps": 40128.265586839116,
+            "service_ns": {
+              "50": 23708,
+              "95": 35042,
+              "99": 40916
+            },
+            "arrival_p99_ns": 296349875,
+            "peak_rss_bytes": 25903104
+          },
+          {
+            "records": 12000,
+            "spans": 12488,
+            "rps": 41220.09177055742,
+            "service_ns": {
+              "50": 23166,
+              "95": 34334,
+              "99": 41208
+            },
+            "arrival_p99_ns": 288185375,
+            "peak_rss_bytes": 25133056
+          }
+        ],
+        "fixed_1000": {
+          "records": 3000,
+          "spans": 3122,
+          "rps": 999.9255752061289,
+          "service_ns": {
+            "50": 45708,
+            "95": 81375,
+            "99": 134208
+          },
+          "arrival_p99_ns": 592958,
+          "peak_rss_bytes": 23117824
+        },
+        "median_rps": 40130.53016764449
+      },
+      "python": {
+        "saturation": [
+          {
+            "records": 12000,
+            "spans": 12488,
+            "rps": 31448.529076949635,
+            "service_ns": {
+              "50": 25875,
+              "95": 53083,
+              "99": 103292
+            },
+            "arrival_p99_ns": 378514750,
+            "peak_rss_bytes": 35553280
+          },
+          {
+            "records": 12000,
+            "spans": 12488,
+            "rps": 38554.743317780245,
+            "service_ns": {
+              "50": 24708,
+              "95": 36208,
+              "99": 42167
+            },
+            "arrival_p99_ns": 308418500,
+            "peak_rss_bytes": 35569664
+          },
+          {
+            "records": 12000,
+            "spans": 12488,
+            "rps": 37404.90002881206,
+            "service_ns": {
+              "50": 25375,
+              "95": 37459,
+              "99": 43834
+            },
+            "arrival_p99_ns": 317862750,
+            "peak_rss_bytes": 35766272
+          }
+        ],
+        "fixed_1000": {
+          "records": 3000,
+          "spans": 3122,
+          "rps": 999.9212562010741,
+          "service_ns": {
+            "50": 47666,
+            "95": 79292,
+            "99": 101959
+          },
+          "arrival_p99_ns": 305500,
+          "peak_rss_bytes": 34242560
+        },
+        "median_rps": 37404.90002881206
+      }
+    }
+  }
+}
