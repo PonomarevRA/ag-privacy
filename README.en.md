@@ -1,5 +1,7 @@
 # ag-privacy
 
+[MultiNERD RU evaluation](docs/multinerd-ru-evaluation.en.md)
+
 [Русский](README.ru.md) · [English](README.en.md) · [FI/FIO recall preview](docs/recall337-preview.en.md) · [FI/FIO model v1.0.0](docs/fi-fio-model-v1.en.md) · [Lowercase FIO preview](docs/fio-lowercase-preview.en.md) · [Default FI/FIO model v2.0.0](docs/fi-fio-model-v2.en.md)
 
 A local .NET 10 library for masking JSON, log messages, CSV, TSV and XML. It provides a streaming CLI, a local UI, ONNX Runtime integration and a browser person detector using WebNN. Surname lists are external training inputs. Inference uses model weights, format rules and context.

@@ -1,5 +1,7 @@
 # ag-privacy
 
+[Проверка MultiNERD RU](docs/multinerd-ru-evaluation.ru.md)
+
 [Русский](README.ru.md) · [English](README.en.md) · [Экспериментальная модель ФИ и ФИО](docs/recall337-preview.ru.md) · [Модель ФИ и ФИО v1.0.0](docs/fi-fio-model-v1.ru.md) · [ФИО в нижнем регистре · preview](docs/fio-lowercase-preview.ru.md) · [Основная модель ФИ и ФИО v2.0.0](docs/fi-fio-model-v2.ru.md)
 
 Локальная библиотека .NET 10 для маскирования JSON, сообщений логов, CSV, TSV и XML. Доступны потоковый CLI, локальный UI, ONNX Runtime и браузерный детектор ФИО через WebNN. Словари фамилий используются как внешние данные обучения. При обработке работают веса моделей, правила формата и контекст.
