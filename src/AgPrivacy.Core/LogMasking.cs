@@ -62,7 +62,7 @@ internal static partial class LogMasking
             Group token = match.Groups["token"];
             spans.Add(new(token.Index, token.Length, "SECRET", 250));
         }
-        foreach (Match match in CardCandidates().Matches(text))
+        foreach (var match in CardCandidates().EnumerateMatches(text))
         {
             if (PassesLuhn(text.AsSpan(match.Index, match.Length)))
                 spans.Add(new(match.Index, match.Length, "ACCOUNT", 150));

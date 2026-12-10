@@ -11,6 +11,19 @@ public sealed class MicroPersonModel : IPersonDetector
     private static readonly UTF8Encoding StrictUtf8 = new(false, true);
     private const int MaximumTokenLength = 256;
     private const int FeatureCount = 12;
+    private const uint FnvOffset = 2166136261;
+    private static readonly uint BiasSeed = AppendHash(FnvOffset, "bias");
+    private static readonly uint WordSeed = AppendHash(FnvOffset, "w=");
+    private static readonly uint ShapeSeed = AppendHash(FnvOffset, "shape=");
+    private static readonly uint PreviousSeed = AppendHash(FnvOffset, "prev=");
+    private static readonly uint NextSeed = AppendHash(FnvOffset, "next=");
+    private static readonly uint LabelSeed = AppendHash(FnvOffset, "label=");
+    private static readonly uint PrefixSeed = AppendHash(FnvOffset, "prefix=");
+    private static readonly uint SuffixSeed = AppendHash(FnvOffset, "suffix=");
+    private static readonly uint BeforeShapeSeed = AppendHash(FnvOffset, "before-shape=");
+    private static readonly uint AfterShapeSeed = AppendHash(FnvOffset, "after-shape=");
+    private static readonly uint ShapePreviousSeed = AppendHash(FnvOffset, "shape-prev=");
+    private static readonly uint ShapeLabelSeed = AppendHash(FnvOffset, "shape-label=");
     private readonly short[] weights;
     public int Buckets { get; }
     public int WeightBytes => weights.Length * sizeof(short);
@@ -148,33 +161,39 @@ public sealed class MicroPersonModel : IPersonDetector
         ReadOnlySpan<char> label, int buckets, Span<int> features)
     {
         ReadOnlySpan<char> word = current.Lower;
-        features[0] = Hash(buckets, "bias");
-        features[1] = Hash(buckets, "w=", word);
-        features[2] = Hash(buckets, "shape=", current.Shape);
-        features[3] = Hash(buckets, "prev=", before.Lower);
-        features[4] = Hash(buckets, "next=", after.Lower);
-        features[5] = Hash(buckets, "label=", label);
-        features[6] = Hash(buckets, "prefix=", word[..Math.Min(2, word.Length)]);
-        features[7] = Hash(buckets, "suffix=", word[Math.Max(0, word.Length - 3)..]);
-        features[8] = Hash(buckets, "before-shape=", before.Shape);
-        features[9] = Hash(buckets, "after-shape=", after.Shape);
-        features[10] = Hash(buckets, "shape-prev=", current.Shape, ":", before.Lower);
-        features[11] = Hash(buckets, "shape-label=", current.Shape, ":", label);
+        features[0] = (int)(BiasSeed & (uint)(buckets - 1));
+        features[1] = Hash(buckets, WordSeed, word);
+        features[2] = Hash(buckets, ShapeSeed, current.Shape);
+        features[3] = Hash(buckets, PreviousSeed, before.Lower);
+        features[4] = Hash(buckets, NextSeed, after.Lower);
+        features[5] = Hash(buckets, LabelSeed, label);
+        features[6] = Hash(buckets, PrefixSeed, word[..Math.Min(2, word.Length)]);
+        features[7] = Hash(buckets, SuffixSeed, word[Math.Max(0, word.Length - 3)..]);
+        features[8] = Hash(buckets, BeforeShapeSeed, before.Shape);
+        features[9] = Hash(buckets, AfterShapeSeed, after.Shape);
+        features[10] = Hash(buckets, ShapePreviousSeed, current.Shape, ":", before.Lower);
+        features[11] = Hash(buckets, ShapeLabelSeed, current.Shape, ":", label);
     }
     /// <summary>Scores the three fixed BIO labels; stable tie-break favours O and does not allocate a label dictionary.</summary>
     public static int Predict(ReadOnlySpan<short> weights,ReadOnlySpan<int> features)
     {
-        Span<int> scores=stackalloc int[3];
-        foreach(int feature in features)for(int label=0;label<3;label++)scores[label]+=weights[feature*3+label];
-        int best=0;for(int label=1;label<3;label++)if(scores[label]>scores[best])best=label;
-        return best;
+        int outside = 0, begin = 0, inside = 0;
+        foreach (int feature in features)
+        {
+            int first = feature * 3;
+            outside += weights[first];
+            begin += weights[first + 1];
+            inside += weights[first + 2];
+        }
+        if (begin > outside) return inside > begin ? 2 : 1;
+        return inside > outside ? 2 : 0;
     }
-    /// <summary>Hash the UTF-16 code units as if the pieces were concatenated into one feature key.</summary>
-    private static int Hash(int buckets, ReadOnlySpan<char> prefix, ReadOnlySpan<char> value = default,
+
+    /// <summary>Continue the hash from a cached feature prefix without changing the concatenation.</summary>
+    private static int Hash(int buckets, uint prefix, ReadOnlySpan<char> value,
         ReadOnlySpan<char> separator = default, ReadOnlySpan<char> tail = default)
     {
-        uint hash = AppendHash(2166136261, prefix);
-        hash = AppendHash(hash, value);
+        uint hash = AppendHash(prefix, value);
         hash = AppendHash(hash, separator);
         hash = AppendHash(hash, tail);
         return (int)(hash & (uint)(buckets - 1));
@@ -199,10 +218,16 @@ public sealed class MicroPersonModel : IPersonDetector
     /// <summary>Classify the casing and keep non-letter tokens in the existing mixed class.</summary>
     private static string Shape(ReadOnlySpan<char> word)
     {
-        bool letters=true,allUpper=true,allLower=true;
-        foreach(char c in word){letters&=char.IsLetter(c);allUpper&=char.IsUpper(c);allLower&=char.IsLower(c);}
-        if(!letters)return "mixed";if(allUpper)return "upper";if(allLower)return "lower";
-        return char.IsUpper(word[0])?"title":"mixed";
+        bool allUpper = true, allLower = true;
+        foreach (char c in word)
+        {
+            if (!char.IsLetter(c)) return "mixed";
+            allUpper &= char.IsUpper(c);
+            allLower &= char.IsLower(c);
+        }
+        if (allUpper) return "upper";
+        if (allLower) return "lower";
+        return char.IsUpper(word[0]) ? "title" : "mixed";
     }
 
     private readonly record struct TokenRange(int Start, int Length);

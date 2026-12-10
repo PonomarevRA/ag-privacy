@@ -1,4 +1,6 @@
+using System.Buffers;
 using System.Diagnostics;
+using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
@@ -20,7 +22,7 @@ internal static partial class NestedJsonMessagePersonNames
         bool foundStructure = false;
         int consumed = 0;
         var watch = Stopwatch.StartNew();
-        foreach (Match candidate in JsonStarts().Matches(text))
+        foreach (var candidate in JsonStarts().EnumerateMatches(text))
         {
             if (candidate.Index < consumed) continue;
             var frame = new Frame(text, candidate.Index, null);
@@ -40,7 +42,7 @@ internal static partial class NestedJsonMessagePersonNames
 
         int consumed = 0;
         var watch = Stopwatch.StartNew();
-        foreach (Match candidate in JsonStarts().Matches(text))
+        foreach (var candidate in JsonStarts().EnumerateMatches(text))
         {
             if (candidate.Index < consumed) continue;
             var frame = new Frame(text, candidate.Index, null);
@@ -59,7 +61,28 @@ internal static partial class NestedJsonMessagePersonNames
         if (watch.ElapsedMilliseconds > 250 || spans.Count >= PrivacyLimits.Entities)
             throw new InvalidOperationException("analysis-limit");
 
-        byte[] utf8 = Encoding.UTF8.GetBytes(frame.Start == 0 ? frame.Text : frame.Text[frame.Start..]);
+        ReadOnlySpan<char> suffix = frame.Text.AsSpan(frame.Start);
+        int size = Encoding.UTF8.GetByteCount(suffix);
+        byte[]? rented = null;
+        Span<byte> scratch = size <= 1024 ? stackalloc byte[size] : (rented = ArrayPool<byte>.Shared.Rent(size));
+        try
+        {
+            int bytesWritten = Encoding.UTF8.GetBytes(suffix, scratch);
+            return WalkUtf8(frame, wrappers, spans, policy, watch, out consumed,
+                sink, requireWhole, scratch[..bytesWritten]);
+        }
+        finally
+        {
+            CryptographicOperations.ZeroMemory(scratch[..size]);
+            if (rented is not null) ArrayPool<byte>.Shared.Return(rented);
+        }
+    }
+
+    /// <summary>Read an encoded candidate while its backing scratch space is still owned by the caller.</summary>
+    private static bool WalkUtf8(Frame frame, int wrappers, List<EntitySpan> spans, PrivacyPolicy policy,
+        Stopwatch watch, out int consumed, Sink? sink, bool requireWhole, ReadOnlySpan<byte> utf8)
+    {
+        consumed = 0;
         var reader = new Utf8JsonReader(utf8);
         long bytes;
         try
@@ -70,7 +93,7 @@ internal static partial class NestedJsonMessagePersonNames
             bytes = end.BytesConsumed;
         }
         catch (JsonException) { return false; }
-        int length = Encoding.UTF8.GetCharCount(utf8.AsSpan(0, (int)bytes));
+        int length = Encoding.UTF8.GetCharCount(utf8[..(int)bytes]);
         if (requireWhole && !frame.Text.AsSpan(frame.Start + length).Trim().IsEmpty) return false;
         consumed = length;
         string? property = null;
@@ -93,7 +116,7 @@ internal static partial class NestedJsonMessagePersonNames
                     {
                         if (!read) decoded = reader.GetString() ?? "";
                         int tokenByte = (int)reader.TokenStartIndex;
-                        charOffset += Encoding.UTF8.GetCharCount(utf8.AsSpan(lastByte, tokenByte - lastByte));
+                        charOffset += Encoding.UTF8.GetCharCount(utf8.Slice(lastByte, tokenByte - lastByte));
                         lastByte = tokenByte;
                         int rawStart = frame.Start + charOffset + 1;
                         int rawLength = Encoding.UTF8.GetCharCount(reader.ValueSpan);

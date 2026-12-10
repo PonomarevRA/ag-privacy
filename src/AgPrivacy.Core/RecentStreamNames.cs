@@ -14,7 +14,7 @@ internal sealed class RecentStreamNames : IDisposable
             if (span.Start < from || span.Type != "PERSON" || span.Priority < 50 || span.Length is < 5 or > 96 ||
                 span.UrlEncoded || span.JsonEscapeLayers != 0) continue;
             var value = text.AsSpan(span.Start, span.Length);
-            if (!IsName(value) || values.Any(existing => text.AsSpan(span.Start, span.Length).SequenceEqual(existing))) continue;
+            if (!IsName(value) || Contains(value)) continue;
             if (values.Count == Capacity) Array.Clear(values.Dequeue());
             values.Enqueue(value.ToArray());
         }
@@ -34,12 +34,29 @@ internal sealed class RecentStreamNames : IDisposable
                 search = end;
                 if ((first > 0 && IsWord(text[first - 1])) || (end < text.Length && IsWord(text[end]))) continue;
                 if (LogPersonContext.IsTechnicalValue(text, from, first)) continue;
-                if (spans.Exists(span => span.Start < end && span.Start + span.Length > first &&
-                    (span.Type != "PERSON" || (span.Start <= first && span.Start + span.Length >= end)))) continue;
+                if (AlreadyCovered(spans, first, end)) continue;
                 if (spans.Count >= PrivacyLimits.Entities) throw new InvalidOperationException("entity-limit");
                 spans.Add(new(first, value.Length, "PERSON", 45));
             }
         }
+    }
+
+    /// <summary>Check the stored spellings without allocating a copy of the candidate name.</summary>
+    private bool Contains(ReadOnlySpan<char> value)
+    {
+        foreach (char[] existing in values)
+            if (value.SequenceEqual(existing)) return true;
+        return false;
+    }
+
+    /// <summary>Skip a recurrence if a formal span overlaps it or a PERSON span fully covers it.</summary>
+    private static bool AlreadyCovered(List<EntitySpan> spans, int first, int end)
+    {
+        foreach (EntitySpan span in spans)
+            if (span.Start < end && span.Start + span.Length > first &&
+                (span.Type != "PERSON" || (span.Start <= first && span.Start + span.Length >= end)))
+                return true;
+        return false;
     }
 
     /// <summary>Accept only a two- or three-word spelling composed of letters and common name punctuation.</summary>

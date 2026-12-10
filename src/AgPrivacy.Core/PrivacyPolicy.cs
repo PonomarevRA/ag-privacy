@@ -29,7 +29,34 @@ public sealed class PrivacyPolicy
     }
 
     /// <summary>Возвращает тип доверенной схемы; имя packageId само по себе не даёт исключения.</summary>
-    public string? FieldType(string name) => fields.GetValueOrDefault(NormalizeField(name));
+    public string? FieldType(string name) =>
+        name is not null && TryAsciiFieldType(name.AsSpan(), out string? type)
+            ? type : fields.GetValueOrDefault(NormalizeField(name!));
+
+    /// <summary>Look up a field from a parser span without owning its name on the ASCII path.</summary>
+    internal string? FieldType(ReadOnlySpan<char> name) =>
+        TryAsciiFieldType(name, out string? type)
+            ? type : fields.GetValueOrDefault(NormalizeField(name.ToString()));
+
+    /// <summary>Returns true after a complete ASCII lookup, including when the key is absent.</summary>
+    /// <remarks>A false result requires the shared Unicode normalization path.</remarks>
+    private bool TryAsciiFieldType(ReadOnlySpan<char> name, out string? type)
+    {
+        type = null;
+        if (name.Length > 128 || !fields.TryGetAlternateLookup<ReadOnlySpan<char>>(out var lookup))
+            return false;
+
+        Span<char> normalized = stackalloc char[name.Length];
+        int length = 0;
+        foreach (char c in name)
+        {
+            if (!char.IsAscii(c)) return false;
+            if (char.IsAsciiLetterOrDigit(c))
+                normalized[length++] = char.ToLowerInvariant(c);
+        }
+        lookup.TryGetValue(normalized[..length], out type);
+        return true;
+    }
     public bool IsKnownField(string name) => fields.ContainsKey(NormalizeField(name)) || publicValues.ContainsKey(NormalizeField(name));
     public bool IsApprovedPublicValue(string name, string value) => publicValues.TryGetValue(NormalizeField(name), out var allowed) && allowed.Contains(value);
 

@@ -1,3 +1,4 @@
+using System.Buffers;
 using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
@@ -285,7 +286,18 @@ public sealed class StreamingPrivacyMasker(PrivacyPolicy policy, Pseudonymizer a
             offset = last;
         }
         result.Append(text, offset, end - offset);
-        await output.WriteAsync(result.ToString().AsMemory(), cancellationToken).ConfigureAwait(false);
+        int renderedLength = result.Length;
+        char[] rendered = ArrayPool<char>.Shared.Rent(renderedLength);
+        try
+        {
+            result.CopyTo(0, rendered, 0, renderedLength);
+            await output.WriteAsync(rendered.AsMemory(0, renderedLength), cancellationToken).ConfigureAwait(false);
+        }
+        finally
+        {
+            Array.Clear(rendered, 0, renderedLength);
+            ArrayPool<char>.Shared.Return(rendered);
+        }
         await output.FlushAsync(cancellationToken).ConfigureAwait(false);
         if (journal is null || records is null) return;
         foreach (var record in records)

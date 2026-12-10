@@ -1,5 +1,7 @@
 # ag-privacy
 
+[Базовые профили и методика](docs/model-baselines.ru.md) · [Quality baselines and methodology](docs/model-baselines.en.md)
+
 [Проверка MultiNERD RU](docs/multinerd-ru-evaluation.ru.md)
 
 [Русский](README.ru.md) · [English](README.en.md) · [Экспериментальная модель ФИ и ФИО](docs/recall337-preview.ru.md) · [Модель ФИ и ФИО v1.0.0](docs/fi-fio-model-v1.ru.md) · [ФИО в нижнем регистре · preview](docs/fio-lowercase-preview.ru.md) · [Основная модель ФИ и ФИО v2.0.0](docs/fi-fio-model-v2.ru.md)
@@ -24,7 +26,7 @@ dotnet build src/AgPrivacy.Cli -c Release
 ```sh
 dotnet pack src/AgPrivacy.Core -c Release -o ./packages
 dotnet new console --framework net10.0 -o ./demo-app
-dotnet add ./demo-app package AgPrivacy.Core --version 0.2.0 --source ./packages
+dotnet add ./demo-app package AgPrivacy.Core --version 0.2.1 --source ./packages
 ```
 
 ## Локальный UI

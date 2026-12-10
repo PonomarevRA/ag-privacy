@@ -287,14 +287,14 @@ public sealed partial class TextRedactor(Pseudonymizer aliases, PrivacyPolicy po
     /// <summary>Find formal, labeled, URL and optional person-name spans before choosing a mask.</summary>
     internal static List<EntitySpan> FindSpans(string text, PrivacyPolicy policy, IPersonDetector? persons, bool logMessage = false, bool includeGuids = false, bool skipParameters = false)
     {
-        var spans = new List<EntitySpan>(RegexDetector.Find(text));
+        var spans = RegexDetector.Find(text, type: null);
         if (logMessage && !includeGuids) spans.RemoveAll(span => span.Type == "GUID");
         if (!skipParameters) AddParameters(text, spans, policy, onlyKnown: logMessage);
         foreach (Match match in Labeled.Matches(text))
         {
             Group name = match.Groups["name"];
             if (skipParameters && IsQueryName(text, name.Index)) continue;
-            string? type = policy.FieldType(name.Value);
+            string? type = policy.FieldType(name.ValueSpan);
             Group value = match.Groups["quoted"].Success ? match.Groups["quoted"] : match.Groups["value"];
             if (logMessage && match.Groups["name"].Value.Equals("authorization", StringComparison.OrdinalIgnoreCase) &&
                 (value.Value.Equals("Bearer", StringComparison.OrdinalIgnoreCase) ||
@@ -473,15 +473,18 @@ public sealed partial class TextRedactor(Pseudonymizer aliases, PrivacyPolicy po
     {
         ReadOnlySpan<char> part = query.Text.AsSpan(start, length);
         if (part.IndexOfAny('?', '&') < 0) return;
-        string normalized = NormalizeQueryDelimiters(part, out int[] decodedMap);
+        int[]? decodedMap = null;
+        string normalized = part.Contains("\\u0026", StringComparison.OrdinalIgnoreCase)
+            ? NormalizeQueryDelimiters(part, out decodedMap)
+            : start == 0 && length == query.Text.Length ? query.Text : part.ToString();
         foreach (Match match in RoutedParameters.Matches(normalized))
         {
             string name = DecodeParameter(match.Groups["name"].Value);
             string? type = policy.FieldType(name);
             Group value = match.Groups["value"];
             if (type is null || value.Length == 0) continue;
-            int decodedStart = start + decodedMap[value.Index];
-            int decodedEnd = start + decodedMap[value.Index + value.Length];
+            int decodedStart = start + (decodedMap is null ? value.Index : decodedMap[value.Index]);
+            int decodedEnd = start + (decodedMap is null ? value.Index + value.Length : decodedMap[value.Index + value.Length]);
             int srcStart = query.SourceOffset(decodedStart);
             int srcEnd = query.SourceOffset(decodedEnd);
             ReadOnlySpan<char> rawValue = query.Text.AsSpan(decodedStart, decodedEnd - decodedStart);

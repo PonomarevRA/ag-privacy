@@ -50,7 +50,7 @@ await stream.MaskAsync(Console.OpenStandardInput(), Console.OpenStandardOutput()
 ```sh
 dotnet pack src/AgPrivacy.Core -c Release -o ./packages
 dotnet pack src/AgPrivacy.Onnx -c Release -o ./packages
-dotnet add /path/to/your-app package AgPrivacy.Onnx --version 0.2.0 --source ./packages
+dotnet add /path/to/your-app package AgPrivacy.Onnx --version 0.2.1 --source ./packages
 ```
 
 ## Экспорт своих дообученных весов

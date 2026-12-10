@@ -44,7 +44,7 @@ To install local NuGet packages, run these commands.
 ```sh
 dotnet pack src/AgPrivacy.Core -c Release -o ./packages
 dotnet pack src/AgPrivacy.Onnx -c Release -o ./packages
-dotnet add /path/to/your-app package AgPrivacy.Onnx --version 0.2.0 --source ./packages
+dotnet add /path/to/your-app package AgPrivacy.Onnx --version 0.2.1 --source ./packages
 ```
 
 ## Export trained weights

@@ -20,8 +20,9 @@ public static class RegexDetector
                 continue;
             }
 
-            var match = rule.Pattern.Match(text);
-            if (match.Success && match.Length == text.Length) return true;
+            ArgumentNullException.ThrowIfNull(text, "input");
+            var matches = rule.Pattern.EnumerateMatches(text.AsSpan());
+            if (matches.MoveNext() && matches.Current.Length == text.Length) return true;
         }
         return false;
     }
@@ -31,20 +32,25 @@ public static class RegexDetector
     /// <summary>Collect only the requested entity type while retaining the usual scan limits.</summary>
     internal static List<EntitySpan> Find(string text, string? type)
     {
+        ArgumentNullException.ThrowIfNull(text, "input");
         var spans = new List<EntitySpan>();
-        var watch = Stopwatch.StartNew();
+        long started = Stopwatch.GetTimestamp();
         foreach (var rule in GeneratedRules.All)
         {
             if (type is not null && rule.Type != type) continue;
-            foreach (Match match in rule.Pattern.Matches(text))
+            foreach (var match in rule.Pattern.EnumerateMatches(text.AsSpan()))
             {
-                if (watch.ElapsedMilliseconds > 250 || spans.Count >= PrivacyLimits.Entities) throw new InvalidOperationException("analysis-limit");
+                if (BudgetExceeded(started) || spans.Count >= PrivacyLimits.Entities) throw new InvalidOperationException("analysis-limit");
                 if (match.Length > 0) spans.Add(new(match.Index, match.Length, rule.Type, MatchPriority));
             }
-            if (watch.ElapsedMilliseconds > 250) throw new InvalidOperationException("analysis-limit");
+            if (BudgetExceeded(started)) throw new InvalidOperationException("analysis-limit");
         }
         return spans;
     }
+
+    /// <summary>Preserve the previous whole-millisecond cutoff without allocating a stopwatch.</summary>
+    private static bool BudgetExceeded(long started) =>
+        Stopwatch.GetElapsedTime(started).Ticks >= 251 * TimeSpan.TicksPerMillisecond;
 }
 
 /// <summary>Тип и скомпилированный при сборке распознаватель; значения не исполняют конфигурацию.</summary>

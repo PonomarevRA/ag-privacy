@@ -1,3 +1,4 @@
+using System.Buffers;
 using System.Buffers.Binary;
 using System.Security.Cryptography;
 using System.Text;
@@ -7,6 +8,7 @@ namespace AgPrivacy;
 /// <summary>Детерминированные domain-separated aliases; ключ предоставляется доверенным host и удаляется при Dispose.</summary>
 public sealed class Pseudonymizer : IDisposable
 {
+    private const int StackFrameLimit = 512;
     private const string MarkerPrefix = "[REDACTED:v1:";
     private readonly byte[] key;
     private readonly string scope;
@@ -38,18 +40,24 @@ public sealed class Pseudonymizer : IDisposable
     /// <summary>Generate a shape-preserving display substitute with its own HMAC domain.</summary>
     internal string ReplaceWithShape(string type, string value)
     {
-        byte[] seed;
-        lock (sync) seed = ComputeDigest("ag-privacy-display-shape-v1", type, value);
-        try { return DisplayValueSubstitution.Replace(value, seed, type == "GUID"); }
+        Span<byte> seed = stackalloc byte[HMACSHA256.HashSizeInBytes];
+        try
+        {
+            lock (sync) ComputeDigest("ag-privacy-display-shape-v1", type, value, seed);
+            return DisplayValueSubstitution.Replace(value, seed, type == "GUID");
+        }
         finally { CryptographicOperations.ZeroMemory(seed); }
     }
 
     /// <summary>Identify a stream replacement in a separate HMAC domain with exact input semantics.</summary>
     internal string StreamJournalId(string type, string value)
     {
-        byte[] digest;
-        lock (sync) digest = ComputeDigest("ag-privacy-stream-journal-v1", type, value);
-        try { return Convert.ToHexStringLower(digest); }
+        Span<byte> digest = stackalloc byte[HMACSHA256.HashSizeInBytes];
+        try
+        {
+            lock (sync) ComputeDigest("ag-privacy-stream-journal-v1", type, value, digest);
+            return Convert.ToHexStringLower(digest);
+        }
         finally { CryptographicOperations.ZeroMemory(digest); }
     }
 
@@ -60,27 +68,52 @@ public sealed class Pseudonymizer : IDisposable
         if (type == "GUID" && Guid.TryParse(value, out Guid guid)) canonical = guid.ToString("D");
         // Секреты сохраняют точные codepoints; PERSON не пытается отождествлять склонения или разных людей.
         if (type == "PERSON") canonical = value.Normalize(NormalizationForm.FormC).Trim().ToUpperInvariant();
-        byte[] digest = ComputeDigest("ag-privacy-hmac-v1", type, canonical);
-        return $"{MarkerPrefix}{Convert.ToHexStringLower(digest)}]";
+        Span<byte> digest = stackalloc byte[HMACSHA256.HashSizeInBytes];
+        try
+        {
+            ComputeDigest("ag-privacy-hmac-v1", type, canonical, digest);
+            return $"{MarkerPrefix}{Convert.ToHexStringLower(digest)}]";
+        }
+        finally { CryptographicOperations.ZeroMemory(digest); }
     }
 
     /// <summary>Derive a digest with the selected purpose and the host's scope while holding the key lock.</summary>
-    private byte[] ComputeDigest(string purpose, string type, string value)
+    private void ComputeDigest(string purpose, string type, string value, Span<byte> digest)
     {
         ObjectDisposedException.ThrowIf(disposed, this);
         if (!PrivacyPolicy.EntityTypes.Contains(type)) throw new ArgumentException("invalid-entity-type");
-        using var input = new MemoryStream();
-        Span<byte> size = stackalloc byte[4];
-        foreach (string part in new[] { purpose, scope, type, value })
+
+        Encoding encoding = Encoding.UTF8;
+        int purposeBytes = encoding.GetByteCount(purpose);
+        int scopeBytes = encoding.GetByteCount(scope);
+        int typeBytes = encoding.GetByteCount(type);
+        int valueBytes = encoding.GetByteCount(value);
+        int length = checked(4 * sizeof(int) + purposeBytes + scopeBytes + typeBytes + valueBytes);
+        byte[]? rented = null;
+        Span<byte> frame = length <= StackFrameLimit
+            ? stackalloc byte[length]
+            : (rented = ArrayPool<byte>.Shared.Rent(length)).AsSpan(0, length);
+        try
         {
-            byte[] bytes = Encoding.UTF8.GetBytes(part);
-            BinaryPrimitives.WriteInt32BigEndian(size, bytes.Length);
-            input.Write(size); input.Write(bytes);
-            CryptographicOperations.ZeroMemory(bytes);
+            Span<byte> remainder = WritePart(frame, encoding, purpose, purposeBytes);
+            remainder = WritePart(remainder, encoding, scope, scopeBytes);
+            remainder = WritePart(remainder, encoding, type, typeBytes);
+            WritePart(remainder, encoding, value, valueBytes);
+            HMACSHA256.HashData(key, frame, digest);
         }
-        byte[] digest = HMACSHA256.HashData(key, input.GetBuffer().AsSpan(0, (int)input.Length));
-        CryptographicOperations.ZeroMemory(input.GetBuffer().AsSpan(0, (int)input.Length));
-        return digest;
+        finally
+        {
+            CryptographicOperations.ZeroMemory(frame);
+            if (rented is not null) ArrayPool<byte>.Shared.Return(rented);
+        }
+    }
+
+    /// <summary>Write the existing big-endian length prefix and UTF-8 bytes directly into the MAC input.</summary>
+    private static Span<byte> WritePart(Span<byte> destination, Encoding encoding, string value, int bytes)
+    {
+        BinaryPrimitives.WriteInt32BigEndian(destination, bytes);
+        encoding.GetBytes(value.AsSpan(), destination.Slice(sizeof(int), bytes));
+        return destination[(sizeof(int) + bytes)..];
     }
 
     /// <summary>Обнуляет собственную копию ключа. Не обещает стирание строк и чужих копий в памяти.</summary>

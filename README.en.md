@@ -1,5 +1,7 @@
 # ag-privacy
 
+[Базовые профили и методика](docs/model-baselines.ru.md) · [Quality baselines and methodology](docs/model-baselines.en.md)
+
 [MultiNERD RU evaluation](docs/multinerd-ru-evaluation.en.md)
 
 [Русский](README.ru.md) · [English](README.en.md) · [FI/FIO recall preview](docs/recall337-preview.en.md) · [FI/FIO model v1.0.0](docs/fi-fio-model-v1.en.md) · [Lowercase FIO preview](docs/fio-lowercase-preview.en.md) · [Default FI/FIO model v2.0.0](docs/fi-fio-model-v2.en.md)
@@ -24,7 +26,7 @@ To install a locally built NuGet package, run these commands from the repository
 ```sh
 dotnet pack src/AgPrivacy.Core -c Release -o ./packages
 dotnet new console --framework net10.0 -o ./demo-app
-dotnet add ./demo-app package AgPrivacy.Core --version 0.2.0 --source ./packages
+dotnet add ./demo-app package AgPrivacy.Core --version 0.2.1 --source ./packages
 ```
 
 ## Local UI

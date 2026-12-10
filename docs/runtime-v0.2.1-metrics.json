@@ -1,0 +1,99 @@
+{
+  "version": "0.2.1",
+  "sdk": "10.0.102",
+  "platform": "macOS arm64",
+  "profile": "bundled AG-RuFIFIO v2.0.0, Mixed",
+  "stand": "paired synthetic JSONL, two alternating runs per workload, 350 warmup rows",
+  "baseline_commit": "d0eadb61761fd7f88caafc475e3b3e2a766407ee",
+  "unpaced": {
+    "records": 2400,
+    "identical_output_and_journal": true,
+    "metrics": {
+      "clean": {
+        "baseline": {
+          "window_records_per_second": 3016.2,
+          "child_cpu_us_per_record": 396.38,
+          "max_rss_bytes": 75939840.0,
+          "managed_steady_bytes_per_record": 139939.78
+        },
+        "candidate": {
+          "window_records_per_second": 2846.55,
+          "child_cpu_us_per_record": 406.12,
+          "max_rss_bytes": 76087296.0,
+          "managed_steady_bytes_per_record": 78431.74
+        }
+      },
+      "mixed": {
+        "baseline": {
+          "window_records_per_second": 1156.13,
+          "child_cpu_us_per_record": 968.33,
+          "max_rss_bytes": 81518592.0,
+          "managed_steady_bytes_per_record": 203717.8
+        },
+        "candidate": {
+          "window_records_per_second": 1179.21,
+          "child_cpu_us_per_record": 946.85,
+          "max_rss_bytes": 81297408.0,
+          "managed_steady_bytes_per_record": 130636.81
+        }
+      },
+      "heavy": {
+        "baseline": {
+          "window_records_per_second": 520.41,
+          "child_cpu_us_per_record": 2662.52,
+          "max_rss_bytes": 93986816.0,
+          "managed_steady_bytes_per_record": 953812.99
+        },
+        "candidate": {
+          "window_records_per_second": 538.6,
+          "child_cpu_us_per_record": 2565.26,
+          "max_rss_bytes": 93904896.0,
+          "managed_steady_bytes_per_record": 854194.74
+        }
+      }
+    }
+  },
+  "paced": {
+    "records": 1600,
+    "target_records_per_second": 1000,
+    "identical_output_and_journal": true,
+    "metrics": {
+      "clean": {
+        "baseline": {
+          "offered_records_per_second": 1000.0,
+          "window_records_per_second": 1019.29,
+          "p99_ms": 35.8
+        },
+        "candidate": {
+          "offered_records_per_second": 1000.0,
+          "window_records_per_second": 1019.16,
+          "p99_ms": 35.75
+        }
+      },
+      "mixed": {
+        "baseline": {
+          "offered_records_per_second": 999.99,
+          "window_records_per_second": 1029.83,
+          "p99_ms": 49.04
+        },
+        "candidate": {
+          "offered_records_per_second": 1000.0,
+          "window_records_per_second": 1010.39,
+          "p99_ms": 42.16
+        }
+      },
+      "heavy": {
+        "baseline": {
+          "offered_records_per_second": 472.41,
+          "window_records_per_second": 490.17,
+          "p99_ms": 202.96
+        },
+        "candidate": {
+          "offered_records_per_second": 495.31,
+          "window_records_per_second": 514.45,
+          "p99_ms": 197.9
+        }
+      }
+    }
+  }
+}
