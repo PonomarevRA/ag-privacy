@@ -1,4 +1,8 @@
-# AG-RuFIFIO Span-07 Fast v2
+# AG-RuSurname + Fast v3
+
+[Build and use the new profiles](../../docs/ru-surname.en.md) · [Results and limitations](../../docs/surname-comparison.md)
+
+## Previous release notes and measurements for Fast v2
 
 [Русский](README.md) · [Benchmark summaries](evidence/)
 

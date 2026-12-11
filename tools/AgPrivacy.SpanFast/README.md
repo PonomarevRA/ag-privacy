@@ -1,4 +1,8 @@
-# AG-RuFIFIO · Span-07 Fast v2
+# AG-RuSurname + Fast v3
+
+[Сборка и запуск новых режимов](../../docs/ru-surname.md) · [Результаты и ограничения](../../docs/surname-comparison.md)
+
+## Архив описания и замеров Fast v2
 
 11 декабря 2026 · .NET 10 · [Результаты замеров](evidence/)
 

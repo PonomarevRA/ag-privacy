@@ -1,0 +1,573 @@
+{
+  "schema": "ag-privacy-surname-baseline-v1",
+  "id": "AG-RuSurname-2026-12-11",
+  "scope": "Russian Cyrillic surname detection",
+  "primaryDialogueProfile": "anchored",
+  "independentTextProfile": "combined",
+  "model": {
+    "file": "AG-RuSurname.bin",
+    "format": "AGSURN01",
+    "sha256": "f6ce5294fc9a09069f376056b8fe14ae8419f90e6b1fac333df5d9f6fac64f1c",
+    "bytes": 327696,
+    "threshold": 2.1418299674987793
+  },
+  "training": {
+    "run": "speech-01",
+    "parent": "plural-07",
+    "parentSha256": "1f078a787a89ecf2960f5aadf23adea7b2516d925bbcc837c7445feb89ec209f",
+    "positiveRows": 4700,
+    "negativeRows": 18800,
+    "roots": 3316
+  },
+  "evaluation": {
+    "primary": "Fast v3 protected",
+    "inputSha256": "be766c0e03fc9c9065555bab950590aac9ca684119d9185fbb5371930b0335db",
+    "reportSha256": "7d507139f51b15983a3e71208f9f50483c769ea06f871af1ee83633f3f20c309",
+    "artifacts": {
+      "primary/protected/AG-RuFIFIO-Logs.bin": "efcc61c4bf1364d99321debb3ff8f776b16e9ee1d3c102fd9113fe8d2b32b7c7",
+      "primary/protected/AG-RuFIFIO-News.bin": "5ae60924776d198c4f104f086f3d45d089575ae1418da120ae9f5c3a920e477e",
+      "primary/protected/AG-RuFIFIO-Refit.bin": "3a2e5789c7facfe2577cdd0d6fa9e902f3520f659b0977de8f9a6057d24a1ceb",
+      "primary/protected/AG-RuFIFIO-Span.bin": "9ed7e5bff9e3fd5439da26bc953cb6e7398d3bd0b16f08c16d8afbe9d10f2ac3",
+      "primary/protected/AG-RuFIFIO-Trees.bin": "fbe9eb7315284697494e56fb258645090da6cf5b176a3f688beb1654edccb045",
+      "primary/protected/Split-En.bin": "cc896aec0f601417758347d0e307fb2c2ea742672cb73cdfe82ad5b86e0b508b",
+      "primary/protected/Split-Ru.bin": "3b7cd4e0fd53b676e9ad3aceeccc9e15119e7e6b09e8ac97584552e00d6b3492",
+      "primary/protected/policy.json": "19c5dfbabfb8c6c24da6ae7300abd1315a26f780fb9596f9987ae59283cdf0bd",
+      "primary/runtime/AgPrivacy.Core.dll": "e2d14cca3589775071ad6b8ecaf9c39f27cb1913e73a59c62c41bca4048a8648",
+      "primary/runtime/SpanFast.deps.json": "1dc9c83d9f87a0d6556403dba0a2b7a2bb8c58744d61c05100be1c60ea9c35c4",
+      "primary/runtime/SpanFast.dll": "1c67fa5637dfe97924898613433052f39504fce85cff4f4bc03c104216ace39d",
+      "primary/runtime/SpanFast.runtimeconfig.json": "9950d4583cfc9a106857c0d5b8a75b53e8774852b57b80bc3823a74d44a4d87f",
+      "native/bin/Release/net10.0/AgPrivacy.ContextEvaluation.deps.json": "8bfa0c4f3e71aa61203cd8aaae70ad0df79a51daf9e38e0bb80d0c54f4985341",
+      "native/bin/Release/net10.0/AgPrivacy.ContextEvaluation.dll": "d3d4d9bb0be288a9063b8cb13e665d22046a7a13c34c3d7d7ff87783a58671ab",
+      "native/bin/Release/net10.0/AgPrivacy.ContextEvaluation.runtimeconfig.json": "9950d4583cfc9a106857c0d5b8a75b53e8774852b57b80bc3823a74d44a4d87f",
+      "native/bin/Release/net10.0/AgPrivacy.Core.dll": "ad76c059eb61c37c57ea859c181db8c48ee2bc90d8a9366faeca58c3080e11e2"
+    }
+  },
+  "profiles": {
+    "anchored": {
+      "run": "eval-anchored",
+      "onlyRemembered": true,
+      "turns": 8,
+      "capacity": 32,
+      "panels": {
+        "dialog": {
+          "rows": 432,
+          "gold": 432,
+          "exact": 209,
+          "full": 432,
+          "false_rows": 0,
+          "new_false": 0,
+          "additional": 209,
+          "extra_spans": 0
+        },
+        "after_fi": {
+          "rows": 72,
+          "gold": 72,
+          "exact": 70,
+          "full": 70,
+          "false_rows": 0,
+          "new_false": 0,
+          "additional": 70,
+          "extra_spans": 0
+        },
+        "trap": {
+          "rows": 216,
+          "gold": 0,
+          "exact": 0,
+          "full": 0,
+          "false_rows": 80,
+          "new_false": 0,
+          "additional": 0,
+          "extra_spans": 80
+        },
+        "surname": {
+          "rows": 3888,
+          "gold": 3888,
+          "exact": 0,
+          "full": 1073,
+          "false_rows": 0,
+          "new_false": 0,
+          "additional": 0,
+          "extra_spans": 0
+        },
+        "negative": {
+          "rows": 290,
+          "gold": 0,
+          "exact": 0,
+          "full": 0,
+          "false_rows": 15,
+          "new_false": 0,
+          "additional": 0,
+          "extra_spans": 15
+        },
+        "fresh": {
+          "rows": 1150,
+          "gold": 1150,
+          "exact": 0,
+          "full": 191,
+          "false_rows": 0,
+          "new_false": 0,
+          "additional": 0,
+          "extra_spans": 0
+        },
+        "fresh_neg": {
+          "rows": 4600,
+          "gold": 0,
+          "exact": 0,
+          "full": 0,
+          "false_rows": 540,
+          "new_false": 0,
+          "additional": 0,
+          "extra_spans": 540
+        },
+        "fact": {
+          "rows": 317,
+          "gold": 541,
+          "exact": 0,
+          "full": 186,
+          "false_rows": 0,
+          "new_false": 0,
+          "additional": 0
+        },
+        "fact_negative": {
+          "rows": 410,
+          "gold": 0,
+          "exact": 0,
+          "full": 0,
+          "false_rows": 38,
+          "new_false": 0,
+          "additional": 0,
+          "extra_spans": 47
+        },
+        "pair": {
+          "rows": 72,
+          "gold": 72,
+          "exact": 70,
+          "full": 70,
+          "false_rows": 0,
+          "new_false": 0,
+          "additional": 0,
+          "extra_spans": 0
+        }
+      }
+    },
+    "combined": {
+      "run": "eval-combined",
+      "panels": {
+        "dialog": {
+          "rows": 432,
+          "gold": 432,
+          "exact": 150,
+          "full": 373,
+          "false_rows": 0,
+          "new_false": 0,
+          "additional": 150,
+          "extra_spans": 0
+        },
+        "after_fi": {
+          "rows": 72,
+          "gold": 72,
+          "exact": 43,
+          "full": 43,
+          "false_rows": 0,
+          "new_false": 0,
+          "additional": 43,
+          "extra_spans": 0
+        },
+        "trap": {
+          "rows": 216,
+          "gold": 0,
+          "exact": 0,
+          "full": 0,
+          "false_rows": 80,
+          "new_false": 0,
+          "additional": 0,
+          "extra_spans": 80
+        },
+        "surname": {
+          "rows": 3888,
+          "gold": 3888,
+          "exact": 1668,
+          "full": 2741,
+          "false_rows": 0,
+          "new_false": 0,
+          "additional": 1668,
+          "extra_spans": 0
+        },
+        "negative": {
+          "rows": 290,
+          "gold": 0,
+          "exact": 0,
+          "full": 0,
+          "false_rows": 15,
+          "new_false": 0,
+          "additional": 0,
+          "extra_spans": 15
+        },
+        "fresh": {
+          "rows": 1150,
+          "gold": 1150,
+          "exact": 509,
+          "full": 700,
+          "false_rows": 0,
+          "new_false": 0,
+          "additional": 509,
+          "extra_spans": 0
+        },
+        "fresh_neg": {
+          "rows": 4600,
+          "gold": 0,
+          "exact": 0,
+          "full": 0,
+          "false_rows": 561,
+          "new_false": 21,
+          "additional": 21,
+          "extra_spans": 561
+        },
+        "fact": {
+          "rows": 317,
+          "gold": 541,
+          "exact": 49,
+          "full": 235,
+          "false_rows": 0,
+          "new_false": 0,
+          "additional": 99
+        },
+        "fact_negative": {
+          "rows": 410,
+          "gold": 0,
+          "exact": 0,
+          "full": 0,
+          "false_rows": 67,
+          "new_false": 29,
+          "additional": 41,
+          "extra_spans": 88
+        },
+        "pair": {
+          "rows": 72,
+          "gold": 72,
+          "exact": 70,
+          "full": 70,
+          "false_rows": 0,
+          "new_false": 0,
+          "additional": 0,
+          "extra_spans": 0
+        }
+      }
+    },
+    "memory": {
+      "run": "eval-memory",
+      "onlyRemembered": false,
+      "turns": 8,
+      "capacity": 32,
+      "panels": {
+        "dialog": {
+          "rows": 432,
+          "gold": 432,
+          "exact": 209,
+          "full": 432,
+          "false_rows": 0,
+          "new_false": 0,
+          "additional": 209,
+          "extra_spans": 0
+        },
+        "after_fi": {
+          "rows": 72,
+          "gold": 72,
+          "exact": 70,
+          "full": 70,
+          "false_rows": 0,
+          "new_false": 0,
+          "additional": 70,
+          "extra_spans": 0
+        },
+        "trap": {
+          "rows": 216,
+          "gold": 0,
+          "exact": 0,
+          "full": 0,
+          "false_rows": 80,
+          "new_false": 0,
+          "additional": 0,
+          "extra_spans": 80
+        },
+        "surname": {
+          "rows": 3888,
+          "gold": 3888,
+          "exact": 1668,
+          "full": 2741,
+          "false_rows": 0,
+          "new_false": 0,
+          "additional": 1668,
+          "extra_spans": 0
+        },
+        "negative": {
+          "rows": 290,
+          "gold": 0,
+          "exact": 0,
+          "full": 0,
+          "false_rows": 15,
+          "new_false": 0,
+          "additional": 0,
+          "extra_spans": 15
+        },
+        "fresh": {
+          "rows": 1150,
+          "gold": 1150,
+          "exact": 509,
+          "full": 700,
+          "false_rows": 0,
+          "new_false": 0,
+          "additional": 509,
+          "extra_spans": 0
+        },
+        "fresh_neg": {
+          "rows": 4600,
+          "gold": 0,
+          "exact": 0,
+          "full": 0,
+          "false_rows": 561,
+          "new_false": 21,
+          "additional": 21,
+          "extra_spans": 561
+        },
+        "fact": {
+          "rows": 317,
+          "gold": 541,
+          "exact": 49,
+          "full": 235,
+          "false_rows": 0,
+          "new_false": 0,
+          "additional": 99
+        },
+        "fact_negative": {
+          "rows": 410,
+          "gold": 0,
+          "exact": 0,
+          "full": 0,
+          "false_rows": 67,
+          "new_false": 29,
+          "additional": 41,
+          "extra_spans": 88
+        },
+        "pair": {
+          "rows": 72,
+          "gold": 72,
+          "exact": 70,
+          "full": 70,
+          "false_rows": 0,
+          "new_false": 0,
+          "additional": 0,
+          "extra_spans": 0
+        }
+      }
+    },
+    "baseline": {
+      "run": "eval-baseline",
+      "panels": {
+        "dialog": {
+          "rows": 432,
+          "gold": 432,
+          "exact": 0,
+          "full": 223,
+          "false_rows": 0,
+          "new_false": 0,
+          "additional": 0,
+          "extra_spans": 0
+        },
+        "after_fi": {
+          "rows": 72,
+          "gold": 72,
+          "exact": 0,
+          "full": 0,
+          "false_rows": 0,
+          "new_false": 0,
+          "additional": 0,
+          "extra_spans": 0
+        },
+        "trap": {
+          "rows": 216,
+          "gold": 0,
+          "exact": 0,
+          "full": 0,
+          "false_rows": 80,
+          "new_false": 0,
+          "additional": 0,
+          "extra_spans": 80
+        },
+        "surname": {
+          "rows": 3888,
+          "gold": 3888,
+          "exact": 0,
+          "full": 1073,
+          "false_rows": 0,
+          "new_false": 0,
+          "additional": 0,
+          "extra_spans": 0
+        },
+        "negative": {
+          "rows": 290,
+          "gold": 0,
+          "exact": 0,
+          "full": 0,
+          "false_rows": 15,
+          "new_false": 0,
+          "additional": 0,
+          "extra_spans": 15
+        },
+        "fresh": {
+          "rows": 1150,
+          "gold": 1150,
+          "exact": 0,
+          "full": 191,
+          "false_rows": 0,
+          "new_false": 0,
+          "additional": 0,
+          "extra_spans": 0
+        },
+        "fresh_neg": {
+          "rows": 4600,
+          "gold": 0,
+          "exact": 0,
+          "full": 0,
+          "false_rows": 540,
+          "new_false": 0,
+          "additional": 0,
+          "extra_spans": 540
+        },
+        "fact": {
+          "rows": 317,
+          "gold": 541,
+          "exact": 0,
+          "full": 186,
+          "false_rows": 0,
+          "new_false": 0,
+          "additional": 0
+        },
+        "fact_negative": {
+          "rows": 410,
+          "gold": 0,
+          "exact": 0,
+          "full": 0,
+          "false_rows": 38,
+          "new_false": 0,
+          "additional": 0,
+          "extra_spans": 47
+        },
+        "pair": {
+          "rows": 72,
+          "gold": 72,
+          "exact": 70,
+          "full": 70,
+          "false_rows": 0,
+          "new_false": 0,
+          "additional": 0,
+          "extra_spans": 0
+        }
+      }
+    },
+    "expert": {
+      "run": "eval-expert",
+      "panels": {
+        "dialog": {
+          "rows": 432,
+          "gold": 432,
+          "exact": 330,
+          "full": 330,
+          "false_rows": 0,
+          "new_false": 0,
+          "additional": 330,
+          "extra_spans": 0
+        },
+        "after_fi": {
+          "rows": 72,
+          "gold": 72,
+          "exact": 43,
+          "full": 43,
+          "false_rows": 0,
+          "new_false": 0,
+          "additional": 43,
+          "extra_spans": 0
+        },
+        "trap": {
+          "rows": 216,
+          "gold": 0,
+          "exact": 0,
+          "full": 0,
+          "false_rows": 0,
+          "new_false": 0,
+          "additional": 0,
+          "extra_spans": 0
+        },
+        "surname": {
+          "rows": 3888,
+          "gold": 3888,
+          "exact": 2276,
+          "full": 2276,
+          "false_rows": 0,
+          "new_false": 0,
+          "additional": 2276,
+          "extra_spans": 0
+        },
+        "negative": {
+          "rows": 290,
+          "gold": 0,
+          "exact": 0,
+          "full": 0,
+          "false_rows": 0,
+          "new_false": 0,
+          "additional": 0,
+          "extra_spans": 0
+        },
+        "fresh": {
+          "rows": 1150,
+          "gold": 1150,
+          "exact": 661,
+          "full": 661,
+          "false_rows": 0,
+          "new_false": 0,
+          "additional": 661,
+          "extra_spans": 0
+        },
+        "fresh_neg": {
+          "rows": 4600,
+          "gold": 0,
+          "exact": 0,
+          "full": 0,
+          "false_rows": 31,
+          "new_false": 21,
+          "additional": 31,
+          "extra_spans": 31
+        },
+        "fact": {
+          "rows": 317,
+          "gold": 541,
+          "exact": 109,
+          "full": 109,
+          "false_rows": 0,
+          "new_false": 0,
+          "additional": 243
+        },
+        "fact_negative": {
+          "rows": 410,
+          "gold": 0,
+          "exact": 0,
+          "full": 0,
+          "false_rows": 36,
+          "new_false": 29,
+          "additional": 45,
+          "extra_spans": 45
+        },
+        "pair": {
+          "rows": 72,
+          "gold": 72,
+          "exact": 0,
+          "full": 0,
+          "false_rows": 0,
+          "new_false": 0,
+          "additional": 43,
+          "extra_spans": 0
+        }
+      }
+    }
+  }
+}

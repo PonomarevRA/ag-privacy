@@ -1,7 +1,10 @@
 {
-  "AG-RuFIFIO-Refit.bin": "3a2e5789c7facfe2577cdd0d6fa9e902f3520f659b0977de8f9a6057d24a1ceb",
-  "AG-RuFIFIO-Trees.bin": "fbe9eb7315284697494e56fb258645090da6cf5b176a3f688beb1654edccb045",
+  "AG-RuFIFIO-Logs.bin": "efcc61c4bf1364d99321debb3ff8f776b16e9ee1d3c102fd9113fe8d2b32b7c7",
   "AG-RuFIFIO-News.bin": "5ae60924776d198c4f104f086f3d45d089575ae1418da120ae9f5c3a920e477e",
+  "AG-RuFIFIO-Refit.bin": "3a2e5789c7facfe2577cdd0d6fa9e902f3520f659b0977de8f9a6057d24a1ceb",
   "AG-RuFIFIO-Span.bin": "9ed7e5bff9e3fd5439da26bc953cb6e7398d3bd0b16f08c16d8afbe9d10f2ac3",
-  "AG-RuFIFIO-Logs.bin": "efcc61c4bf1364d99321debb3ff8f776b16e9ee1d3c102fd9113fe8d2b32b7c7"
+  "AG-RuFIFIO-Trees.bin": "fbe9eb7315284697494e56fb258645090da6cf5b176a3f688beb1654edccb045",
+  "Split-En.bin": "cc896aec0f601417758347d0e307fb2c2ea742672cb73cdfe82ad5b86e0b508b",
+  "Split-Ru.bin": "3b7cd4e0fd53b676e9ad3aceeccc9e15119e7e6b09e8ac97584552e00d6b3492",
+  "policy.json": "19c5dfbabfb8c6c24da6ae7300abd1315a26f780fb9596f9987ae59283cdf0bd"
 }

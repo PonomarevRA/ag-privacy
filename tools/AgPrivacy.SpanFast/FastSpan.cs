@@ -13,11 +13,38 @@ internal sealed class FastSpan(IPersonDetector logs,IPersonDetector news,PersonT
     public string Version=>"AG-SPAN1";
     private static readonly Regex Words=new(@"\p{L}+(?:[-’']\p{L}+)*",RegexOptions.Compiled);
 
-    /// <summary>Use full-match offsets only. Rent additional space for long text, without retaining input.</summary>
+    /// <summary>Keep both experts' temporary output local until final winner selection.</summary>
     public IReadOnlyList<EntitySpan> Find(string text)
     {
-        var (a,b)=pair is null ? (logs.Find(text),news.Find(text)) : pair.Find(text);
-        if(a.Count==0 && b.Count==0 && (!gaps || !PossibleTitlePair(text)))
+        BranchHits a = default, b = default;
+        try
+        {
+            if (pair is not null)
+            {
+                pair.FindInto(text, ref a, ref b);
+            }
+            else
+            {
+                // The independent diagnostic path accepts any IReadOnlyList implementation.
+                var first = logs.Find(text);
+                var second = news.Find(text);
+                for (int i = 0; i < first.Count; i++) a.Add(first[i]);
+                for (int i = 0; i < second.Count; i++) b.Add(second[i]);
+            }
+            return FindCandidates(text, a.AsSpan(), b.AsSpan());
+        }
+        finally
+        {
+            a.Dispose();
+            b.Dispose();
+        }
+    }
+
+    /// <summary>Use full-match offsets only. Rent additional space for long text, without retaining input.</summary>
+    private IReadOnlyList<EntitySpan> FindCandidates(string text, ReadOnlySpan<EntitySpan> a,
+        ReadOnlySpan<EntitySpan> b)
+    {
+        if(a.IsEmpty && b.IsEmpty && (!gaps || !PossibleTitlePair(text)))
             return Array.Empty<EntitySpan>();
         Span<Word> words=stackalloc Word[64];
         Word[]? rental=null;
@@ -67,9 +94,9 @@ internal sealed class FastSpan(IPersonDetector logs,IPersonDetector news,PersonT
     }
 
     /// <summary>Combine equal boundaries, retaining the first detector's original metadata.</summary>
-    private static int Merge(Span<Proposal> items,int count,IReadOnlyList<EntitySpan> spans,int vote)
+    private static int Merge(Span<Proposal> items,int count,ReadOnlySpan<EntitySpan> spans,int vote)
     {
-        for(int i=0;i<spans.Count;i++)
+        for(int i=0;i<spans.Length;i++)
         {
             var span=spans[i];
             int j=0;
@@ -109,10 +136,10 @@ internal sealed class FastSpan(IPersonDetector logs,IPersonDetector news,PersonT
 
     /// <summary>Keep short candidate buffers inline and always clear pooled references after use.</summary>
     private IReadOnlyList<EntitySpan> Select(string text,ReadOnlySpan<Word> words,
-        IReadOnlyList<EntitySpan> a,IReadOnlyList<EntitySpan> b)
+        ReadOnlySpan<EntitySpan> a,ReadOnlySpan<EntitySpan> b)
     {
         // Each gap consumes at least two words. The bound also includes both unmerged experts.
-        int capacity=checked(a.Count+b.Count+(gaps ? words.Length/2 : 0));
+        int capacity=checked(a.Length+b.Length+(gaps ? words.Length/2 : 0));
         LocalProposals local=default;
         Proposal[]? rental=null;
         Span<Proposal> items=local;

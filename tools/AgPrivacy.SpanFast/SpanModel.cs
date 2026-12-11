@@ -49,7 +49,7 @@ internal sealed class SpanModel(IPersonDetector logs, IPersonDetector news, Pers
     private static bool Title(Match m) => m.Length >= 2 && char.IsUpper(m.ValueSpan[0]) && char.IsLower(m.ValueSpan[1]);
 
     /// <summary>Capture each proposed boundary once, always keeping the original detector metadata.</summary>
-    public List<Option> Candidates(string text)
+    public List<Option> Candidates(string text, bool? english = null)
     {
         bool useLogs = trees.UseLogs(text), useLinear = linear.UseLogs(text);
         var a = logs.Find(text);
@@ -67,6 +67,7 @@ internal sealed class SpanModel(IPersonDetector logs, IPersonDetector news, Pers
             var features = ShapeFeatures.Build(text, words, span, vote, prior, other, union);
             results.Add(new Option(span,vote,prior,other,features));
         }
+        if (english.HasValue) Extended.Append(text, words, union, results, english.Value);
         return results;
     }
 

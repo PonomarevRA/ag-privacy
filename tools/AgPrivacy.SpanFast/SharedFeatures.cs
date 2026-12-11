@@ -1,3 +1,4 @@
+using TokenRange = AgPrivacy.MicroPersonModel.TokenRange;
 using AgPrivacy;
 using System.Numerics;
 
@@ -5,9 +6,9 @@ using System.Numerics;
 internal sealed partial class SharedPair
 {
     /// <summary>Advance through the ordered, non-overlapping BIO spans as window starts advance.</summary>
-    private static int FirstPossibleOverlap(IReadOnlyList<EntitySpan> prior, int index, int start)
+    private static int FirstPossibleOverlap(ReadOnlySpan<TokenRange> prior, int index, int start)
     {
-        while (index < prior.Count && prior[index].Start + prior[index].Length <= start)
+        while (index < prior.Length && prior[index].Start + prior[index].Length <= start)
             index++;
         return index;
     }
@@ -30,15 +31,15 @@ internal sealed partial class SharedPair
 
     /// <summary>Collect the endpoint-specific features on top of the cached words and gaps.</summary>
     private static void CollectContext(ref FeatureSet values, string text, TokenView words,
-        ReadOnlySpan<int> scripts, IReadOnlyList<EntitySpan> prior, int priorStart, int start, int last, int end)
+        ReadOnlySpan<int> scripts, ReadOnlySpan<TokenRange> prior, int priorStart, int start, int last, int end)
     {
         Add(ref values, 1, "");
         Add(ref values, 2 + last - start, "");
         int begin = words[start].Start;
         bool exact = false, touches = false;
-        for (int index = priorStart; index < prior.Count; index++)
+        for (int index = priorStart; index < prior.Length; index++)
         {
-            EntitySpan span = prior[index];
+            var span = prior[index];
             if (span.Start >= end)
                 break;
             exact |= span.Start == begin && span.Start + span.Length == end;

@@ -1,3 +1,4 @@
+using TokenRange = AgPrivacy.MicroPersonModel.TokenRange;
 using System.Buffers;
 using System.Buffers.Binary;
 using AgPrivacy;
@@ -65,33 +66,53 @@ internal sealed partial class SharedPair
         return ReadWeights(bytes[12..]);
     }
 
-    /// <summary>Evaluate one shared window stream, then rank and suppress each expert independently.</summary>
+    /// <summary>Materialize owned results only for the diagnostic and single-expert adapters.</summary>
     public (IReadOnlyList<EntitySpan> Logs, IReadOnlyList<EntitySpan> News) Find(string text)
     {
-        var previous=parent.Find(text);
-        int capacity=Math.Min(MicroPersonModel.MaxTokens,(text.Length+1)/2);
-        Word[]? ranges=null;
-        char[]? lower=null;
+        BranchHits logs = default, news = default;
         try
         {
-            Span<Word> words=capacity<=128 ? stackalloc Word[capacity] :
-                (ranges=ArrayPool<Word>.Shared.Rent(capacity));
-            Span<char> chars=text.Length<=512 ? stackalloc char[text.Length] :
-                (lower=ArrayPool<char>.Shared.Rent(text.Length));
-            var tokens=new TokenView(text,chars,words);
-            if(tokens.Count<2) return (Array.Empty<EntitySpan>(),Array.Empty<EntitySpan>());
-            return Evaluate(text,tokens,previous);
+            FindInto(text, ref logs, ref news);
+            return (logs.AsSpan().ToArray(), news.AsSpan().ToArray());
         }
         finally
         {
-            if(lower!=null) ArrayPool<char>.Shared.Return(lower,true);
-            if(ranges!=null) ArrayPool<Word>.Shared.Return(ranges,true);
+            logs.Dispose();
+            news.Dispose();
         }
     }
 
-    /// <summary>Cache one script per token and evaluate each candidate for both decision heads.</summary>
-    private (IReadOnlyList<EntitySpan>,IReadOnlyList<EntitySpan>) Evaluate(string text,TokenView tokens,
-        IReadOnlyList<EntitySpan> previous)
+    /// <summary>Validate once and share each normalized UTF-16 word across BIO, Logs and News.</summary>
+    public void FindInto(string text, scoped ref BranchHits logs, scoped ref BranchHits news)
+    {
+        ArgumentNullException.ThrowIfNull(text);
+        var reader = new MicroPersonModel.TokenReader(text);
+        int capacity = Math.Min(MicroPersonModel.MaxTokens, (text.Length + 1) / 2);
+        TokenRange[]? ranges = null;
+        char[]? lower = null;
+        try
+        {
+            // At most one BIO interval starts per token. Keep the two slices disjoint.
+            Span<TokenRange> scratch = capacity <= 128 ? stackalloc TokenRange[2 * capacity] :
+                (ranges = ArrayPool<TokenRange>.Shared.Rent(2 * capacity));
+            Span<char> chars = text.Length <= 512 ? stackalloc char[text.Length] :
+                (lower = ArrayPool<char>.Shared.Rent(text.Length));
+            var tokens = new TokenView(text, chars, scratch[..capacity], reader);
+            if (tokens.Count < 2) return;
+            var prior = scratch.Slice(capacity, tokens.Count);
+            int count = tokens.Decode(parent, prior);
+            Evaluate(text, tokens, prior[..count], ref logs, ref news);
+        }
+        finally
+        {
+            if (lower != null) ArrayPool<char>.Shared.Return(lower, clearArray: true);
+            if (ranges != null) ArrayPool<TokenRange>.Shared.Return(ranges, clearArray: true);
+        }
+    }
+
+    /// <summary>Score the common windows and copy only surviving intervals into the caller's buffers.</summary>
+    private void Evaluate(string text, scoped TokenView tokens, scoped ReadOnlySpan<TokenRange> previous,
+        scoped ref BranchHits logs, scoped ref BranchHits news)
     {
         int[]? scriptsRental = null;
         var a = new WindowBuffer(stackalloc ScoredWindow[8]);
@@ -102,12 +123,15 @@ internal sealed partial class SharedPair
                 (scriptsRental = ArrayPool<int>.Shared.Rent(tokens.Count)).AsSpan(0, tokens.Count);
             for (int i = 0; i < scripts.Length; i++) scripts[i] = Alphabet(tokens[i].Word);
             CollectWindows(text, tokens, previous, scripts, ref a, ref b);
-            var first = Resolve(text, tokens, a.Items);
+            Resolve(text, tokens, a.Items, ref logs);
             // Suppression uses the shared base score and boundaries, never the head score.
             if (a.Count == 1 && b.Count == 1 && a.Items[0].Start == b.Items[0].Start &&
                 a.Items[0].End == b.Items[0].End)
-                return (first, first);
-            return (first, Resolve(text, tokens, b.Items));
+            {
+                if (logs.Count != 0) news.Add(logs.AsSpan()[0]);
+                return;
+            }
+            Resolve(text, tokens, b.Items, ref news);
         }
         finally
         {
@@ -130,7 +154,7 @@ internal sealed partial class SharedPair
     }
 
     /// <summary>Accumulate independently accepted candidates using one shared window traversal.</summary>
-    private void CollectWindows(string text, scoped TokenView tokens, IReadOnlyList<EntitySpan> previous,
+    private void CollectWindows(string text, scoped TokenView tokens, scoped ReadOnlySpan<TokenRange> previous,
         scoped ReadOnlySpan<int> scripts, scoped ref WindowBuffer a, scoped ref WindowBuffer b)
     {
         int whole = PilotSpanSelection.AlphabetBalance(text);
@@ -175,9 +199,10 @@ internal sealed partial class SharedPair
     }
 
     /// <summary>Apply the original greedy order before vetoing a winner, never reopening its interval.</summary>
-    private IReadOnlyList<EntitySpan> Resolve(string text, TokenView tokens, Span<ScoredWindow> accepted)
+    private void Resolve(string text, scoped TokenView tokens, scoped Span<ScoredWindow> accepted,
+        scoped ref BranchHits destination)
     {
-        if (accepted.IsEmpty) return Array.Empty<EntitySpan>();
+        if (accepted.IsEmpty) return;
         if (accepted.Length > 1)
             accepted.Sort(static (a, b) => a.Value == b.Value ? a.Start.CompareTo(b.Start) : b.Value.CompareTo(a.Value));
         int winners = 0;
@@ -187,18 +212,12 @@ internal sealed partial class SharedPair
             while (j < winners && (accepted[j].End <= s.Start || accepted[j].Start >= s.End)) j++;
             if (j == winners) accepted[winners++] = s;
         }
-        int count = 0;
         foreach (var s in accepted[..winners])
-            if (!Suppress(text, tokens, s)) accepted[count++] = s;
-        if (count == 0) return Array.Empty<EntitySpan>();
-        var result = new EntitySpan[count];
-        for (int i = 0; i < count; i++)
         {
-            var s = accepted[i];
-            result[i] = new EntitySpan(s.Start, s.End - s.Start, "PERSON");
+            if (!Suppress(text, tokens, s))
+                destination.Add(new EntitySpan(s.Start, s.End - s.Start, "PERSON"));
         }
-        if (count > 1) Array.Sort(result, static (x, y) => x.Start.CompareTo(y.Start));
-        return result;
+        destination.SortByStart();
     }
 
     /// <summary>Hold short runs on the stack and return any long-message overflow storage on exit.</summary>

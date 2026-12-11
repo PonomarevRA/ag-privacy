@@ -88,34 +88,54 @@ public sealed class MicroPersonModel : IPersonDetector
         }
     }
 
-    /// <summary>Decode validated UTF-16 token ranges with the same BIO scores and tie order as the public feature API.</summary>
+    /// <summary>The standalone API needs only three lowercase words at a time.</summary>
     private void FindTokens(ReadOnlySpan<char> text, ReadOnlySpan<TokenRange> tokens, List<EntitySpan> result)
     {
-        Span<int> features = stackalloc int[FeatureCount];
         Span<char> scratch = stackalloc char[3 * MaximumTokenLength];
-        Span<char> beforeBuffer = scratch[..MaximumTokenLength];
-        Span<char> currentBuffer = scratch.Slice(MaximumTokenLength, MaximumTokenLength);
-        Span<char> afterBuffer = scratch[(2 * MaximumTokenLength)..];
+        DecodeTokens(text, tokens, default, scratch, result, default);
+    }
+
+    /// <summary>Decode validated ranges using the caller's lowercase words and one output slot per input token.</summary>
+    internal int DecodePrepared(ReadOnlySpan<char> text, ReadOnlySpan<TokenRange> tokens,
+        ReadOnlySpan<char> normalized, Span<TokenRange> output)
+    {
+        if (tokens.IsEmpty) return 0;
+        if (output.Length < tokens.Length) throw new ArgumentException("Insufficient BIO output capacity.", nameof(output));
+        return DecodeTokens(text, tokens, normalized, default, null, output);
+    }
+
+    /// <summary>Run the same greedy BIO transitions for standalone and shared-token inference.</summary>
+    private int DecodeTokens(ReadOnlySpan<char> text, ReadOnlySpan<TokenRange> tokens,
+        ReadOnlySpan<char> normalized, Span<char> scratch, List<EntitySpan>? result, Span<TokenRange> output)
+    {
+        Span<int> features = stackalloc int[FeatureCount];
+        // Prepared input has no scratch storage. Only the standalone path rotates nonempty buffers.
+        int width = scratch.Length / 3;
+        Span<char> beforeBuffer = scratch[..width];
+        Span<char> currentBuffer = scratch.Slice(width, width);
+        Span<char> afterBuffer = scratch[(2 * width)..];
         scoped FeatureToken before = new("<start>", "start");
-        scoped FeatureToken current = PrepareToken(text, tokens[0], currentBuffer);
-        int previous = 0, start = -1, end = 0;
+        scoped FeatureToken current = PrepareToken(text, tokens[0], normalized, currentBuffer);
+        int previous = 0, start = -1, end = 0, written = 0;
         for (int i = 0; i < tokens.Length; i++)
         {
-            bool hasAfter = i + 1 < tokens.Length;
-            var after = hasAfter
-                ? PrepareToken(text, tokens[i + 1], afterBuffer)
+            var after = i + 1 < tokens.Length
+                ? PrepareToken(text, tokens[i + 1], normalized, afterBuffer)
                 : new FeatureToken("<end>", "end");
             FillFeatures(before, current, after, "012".AsSpan(previous, 1), Buckets, features);
             int label = Predict(weights, features);
-            if(label==1 || (label==2 && start<0))
+            // B closes the old span before opening another. An orphan I starts a new span.
+            if (start >= 0 && label != 2)
             {
-                if(start>=0)result.Add(new(start,end-start,"PERSON"));
-                start=tokens[i].Start;
+                Emit(result, output, written++, start, end);
+                start = -1;
             }
-            if(label==0 && start>=0){result.Add(new(start,end-start,"PERSON"));start=-1;}
-            if(label!=0)end=tokens[i].Start+tokens[i].Length;
-            previous=label;
-            // Keep both neighboring forms alive and reuse the oldest buffer for the next token.
+            if (label != 0)
+            {
+                if (start < 0) start = tokens[i].Start;
+                end = tokens[i].Start + tokens[i].Length;
+            }
+            previous = label;
             before = current;
             current = after;
             Span<char> reusable = beforeBuffer;
@@ -123,7 +143,17 @@ public sealed class MicroPersonModel : IPersonDetector
             currentBuffer = afterBuffer;
             afterBuffer = reusable;
         }
-        if(start>=0)result.Add(new(start,end-start,"PERSON"));
+        if (start >= 0) Emit(result, output, written++, start, end);
+        return written;
+    }
+
+    /// <summary>Preserve append semantics for the public API while the shared path needs only offsets.</summary>
+    private static void Emit(List<EntitySpan>? result, Span<TokenRange> output, int index, int start, int end)
+    {
+        if (result is null)
+            output[index] = new TokenRange(start, end - start);
+        else
+            result.Add(new EntitySpan(start, end - start, "PERSON"));
     }
 
     /// <summary>UTF-16 positions shared with regex and training. Bounded word tokens include path/query segments.</summary>
@@ -207,10 +237,13 @@ public sealed class MicroPersonModel : IPersonDetector
         return hash;
     }
 
-    /// <summary>Place the invariant lowercase word in scratch while classifying the original casing.</summary>
-    private static FeatureToken PrepareToken(scoped ReadOnlySpan<char> text, TokenRange range, Span<char> scratch)
+    /// <summary>Borrow shared lowercase words when available. Shape always describes the original casing.</summary>
+    private static FeatureToken PrepareToken(scoped ReadOnlySpan<char> text, TokenRange range,
+        ReadOnlySpan<char> normalized, Span<char> scratch)
     {
         ReadOnlySpan<char> word = text.Slice(range.Start, range.Length);
+        if (!normalized.IsEmpty)
+            return new FeatureToken(normalized.Slice(range.Start, range.Length), Shape(word));
         int length = word.ToLowerInvariant(scratch);
         return new FeatureToken(scratch[..length], Shape(word));
     }
@@ -230,7 +263,7 @@ public sealed class MicroPersonModel : IPersonDetector
         return char.IsUpper(word[0]) ? "title" : "mixed";
     }
 
-    private readonly record struct TokenRange(int Start, int Length);
+    internal readonly record struct TokenRange(int Start, int Length);
 
     private readonly ref struct FeatureToken(ReadOnlySpan<char> lower, string shape)
     {
@@ -239,7 +272,7 @@ public sealed class MicroPersonModel : IPersonDetector
     }
 
     /// <summary>Read UTF-16 letter and digit ranges under the same limits for inference and public tokenization.</summary>
-    private ref struct TokenReader
+    internal ref struct TokenReader
     {
         private readonly ReadOnlySpan<char> text;
         private int position;

@@ -4,5 +4,6 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../../src/AgPrivacy.Core/AgPrivacy.Core.csproj" />
+    <None Include="../../models/AG-RuSurname.bin" Link="AG-RuSurname.bin" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

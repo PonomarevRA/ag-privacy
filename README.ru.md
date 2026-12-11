@@ -1,6 +1,6 @@
 # ag-privacy
 
-[Span-07 Fast v2 · экспериментальный детектор ФИО](tools/AgPrivacy.SpanFast/README.md) работает локально на .NET 10 без RuBERT. Штатный профиль библиотеки не изменился.
+[AG-RuSurname + Fast v3](docs/ru-surname.md) распознаёт фамилии в разных падежах и учитывает предыдущие реплики. [Сравнение](docs/surname-comparison.md) · [CLI](tools/AgPrivacy.SpanFast/README.md)
 
 [Базовые профили и методика](docs/model-baselines.ru.md) · [Quality baselines and methodology](docs/model-baselines.en.md)
 

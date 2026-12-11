@@ -1,6 +1,6 @@
 # ag-privacy
 
-[Span-07 Fast v2 · experimental name detector](tools/AgPrivacy.SpanFast/README.en.md) runs offline on .NET 10 without RuBERT. The default library profile is unchanged.
+[AG-RuSurname + Fast v3](docs/ru-surname.en.md) detects inflected surnames in dialogue. [Comparison](docs/surname-comparison.md) · [CLI](tools/AgPrivacy.SpanFast/README.en.md)
 
 [Базовые профили и методика](docs/model-baselines.ru.md) · [Quality baselines and methodology](docs/model-baselines.en.md)
 

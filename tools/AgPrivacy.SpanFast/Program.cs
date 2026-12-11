@@ -1,10 +1,15 @@
 using AgPrivacy;
 using System.Text.Json;
-if (args.Length < 2) throw new ArgumentException("Use bench|detect|mixed PROFILE [PACKAGE].");
+if (args.Length < 2) throw new ArgumentException("Use bench|detect|mixed|surname PROFILE [PACKAGE].");
 string folder=args.Length>2?args[2]:"package";
 byte[] Load(string name) => File.ReadAllBytes(Path.Combine(folder,"AG-RuFIFIO-"+name+".bin"));
 var left=Load("Logs");
 var right=Load("News");
+if (args[0] == "surname")
+{
+    Environment.ExitCode = SurnameProfile.Run(args[1], folder, left, right);
+    return;
+}
 var shared=args[1] is "fast" or "fast-no" ? new SharedPair(left,right) : null;
 IPersonDetector logs=shared is null ? PilotSpanSelection.Load(left) : new Head(shared,true);
 IPersonDetector news=shared is null ? PilotSpanSelection.Load(right) : new Head(shared,false);
