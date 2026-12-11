@@ -1,0 +1,12 @@
+{
+  "baseline": {
+    "direct": "42a45476e99a5b7ab9459373808fe7fd343dc66329075dc4681705bb13fca12f",
+    "full_metadata": "111bf611fea2b1c2e92ac46722a4d6999abf66e5c84efe846623a18eef072285",
+    "mixed": "a5372cecd903efbb5f3136eb41fa3e98d32806c4639d7f58a0a376204c1397f5"
+  },
+  "final": {
+    "direct": "42a45476e99a5b7ab9459373808fe7fd343dc66329075dc4681705bb13fca12f",
+    "full_metadata": "111bf611fea2b1c2e92ac46722a4d6999abf66e5c84efe846623a18eef072285",
+    "mixed": "a5372cecd903efbb5f3136eb41fa3e98d32806c4639d7f58a0a376204c1397f5"
+  }
+}

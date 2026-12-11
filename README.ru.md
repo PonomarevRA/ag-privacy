@@ -1,5 +1,7 @@
 # ag-privacy
 
+[Span-07 Fast v2 · экспериментальный детектор ФИО](tools/AgPrivacy.SpanFast/README.md) работает локально на .NET 10 без RuBERT. Штатный профиль библиотеки не изменился.
+
 [Базовые профили и методика](docs/model-baselines.ru.md) · [Quality baselines and methodology](docs/model-baselines.en.md)
 
 [Проверка MultiNERD RU](docs/multinerd-ru-evaluation.ru.md)

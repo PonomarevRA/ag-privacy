@@ -1,5 +1,7 @@
 # ag-privacy
 
+[Span-07 Fast v2 · experimental name detector](tools/AgPrivacy.SpanFast/README.en.md) runs offline on .NET 10 without RuBERT. The default library profile is unchanged.
+
 [Базовые профили и методика](docs/model-baselines.ru.md) · [Quality baselines and methodology](docs/model-baselines.en.md)
 
 [MultiNERD RU evaluation](docs/multinerd-ru-evaluation.en.md)

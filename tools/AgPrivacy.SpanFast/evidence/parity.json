@@ -1,0 +1,31 @@
+{
+  "token_limit": true,
+  "edges": {
+    "rows": 25,
+    "direct": "7f1ec8c501737c3b8476d167276c566b2e7f1ed144c8c0d2bf68a6e58c3e737c",
+    "full_metadata": "4a015870bee30f04a697ca9d969a9162d3cb635cf590946c2cd8c0d3a693d51a",
+    "separate_experts": "7f1ec8c501737c3b8476d167276c566b2e7f1ed144c8c0d2bf68a6e58c3e737c",
+    "disabled": "60738accfac46b30feec0397f01a8a5d4e134b98314ac3561d5571e00baf8dff",
+    "mixed": "b5a3d02d30b96d7f03884f6ef67a22aac1ecffa54b36650972a4ae2b6e59cd8a"
+  },
+  "test": {
+    "rows": 26319,
+    "direct": "42a45476e99a5b7ab9459373808fe7fd343dc66329075dc4681705bb13fca12f",
+    "full_metadata": "111bf611fea2b1c2e92ac46722a4d6999abf66e5c84efe846623a18eef072285",
+    "separate_experts": "42a45476e99a5b7ab9459373808fe7fd343dc66329075dc4681705bb13fca12f",
+    "disabled": "6c6bb27012158f1bb7b2d64389d592942470c9691bd6da28ea9f0290a39c2224",
+    "mixed": "a5372cecd903efbb5f3136eb41fa3e98d32806c4639d7f58a0a376204c1397f5"
+  },
+  "reserve11": {
+    "rows": 1600,
+    "direct": "b0be22484dce63632ff49013999f5cb7c9bd9ddaa5b9bdbd7050e1ef0a59db59"
+  },
+  "dev": {
+    "rows": 7081,
+    "direct": "b693c92a8ed539a38d82d640637d61f8ec83a44dc5bc3a31c6e3a2891ff7602a"
+  },
+  "fit": {
+    "rows": 67101,
+    "direct": "1bc00319ca29cc62345559757034d6c16fd2ef611354ffc1ce14aa33a0209082"
+  }
+}
