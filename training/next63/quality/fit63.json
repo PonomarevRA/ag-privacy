@@ -1,0 +1,356 @@
+{
+  "history": [
+    {
+      "round": 1,
+      "old": {
+        "gold": 2017,
+        "full": 1960,
+        "fp": 342,
+        "lost": 3,
+        "gain": 7,
+        "negative": 4412,
+        "new_fp": 15
+      },
+      "dev": {
+        "gold": 297,
+        "full": 213,
+        "fp": 178,
+        "lost": 2,
+        "gain": 3,
+        "negative": 623,
+        "new_fp": 2
+      },
+      "replay": {
+        "gold": 30,
+        "full": 8,
+        "fp": 0,
+        "lost": 0,
+        "gain": 1,
+        "negative": 0,
+        "new_fp": 0
+      },
+      "fit": 24292,
+      "threshold": -0.9806663969041918
+    },
+    {
+      "round": 2,
+      "old": {
+        "gold": 2017,
+        "full": 1959,
+        "fp": 350,
+        "lost": 1,
+        "gain": 4,
+        "negative": 4412,
+        "new_fp": 25
+      },
+      "dev": {
+        "gold": 297,
+        "full": 220,
+        "fp": 176,
+        "lost": 1,
+        "gain": 9,
+        "negative": 623,
+        "new_fp": 1
+      },
+      "replay": {
+        "gold": 60,
+        "full": 14,
+        "fp": 0,
+        "lost": 1,
+        "gain": 2,
+        "negative": 0,
+        "new_fp": 0
+      },
+      "fit": 24852,
+      "threshold": -0.9500309518077051
+    },
+    {
+      "round": 3,
+      "old": {
+        "gold": 2017,
+        "full": 1957,
+        "fp": 356,
+        "lost": 5,
+        "gain": 6,
+        "negative": 4412,
+        "new_fp": 31
+      },
+      "dev": {
+        "gold": 297,
+        "full": 228,
+        "fp": 166,
+        "lost": 2,
+        "gain": 18,
+        "negative": 623,
+        "new_fp": 2
+      },
+      "replay": {
+        "gold": 90,
+        "full": 36,
+        "fp": 0,
+        "lost": 0,
+        "gain": 13,
+        "negative": 0,
+        "new_fp": 0
+      },
+      "fit": 25431,
+      "threshold": -0.8319680903812491
+    },
+    {
+      "round": 4,
+      "old": {
+        "gold": 2017,
+        "full": 1952,
+        "fp": 356,
+        "lost": 13,
+        "gain": 9,
+        "negative": 4412,
+        "new_fp": 41
+      },
+      "dev": {
+        "gold": 297,
+        "full": 234,
+        "fp": 159,
+        "lost": 2,
+        "gain": 24,
+        "negative": 623,
+        "new_fp": 1
+      },
+      "replay": {
+        "gold": 120,
+        "full": 49,
+        "fp": 0,
+        "lost": 0,
+        "gain": 20,
+        "negative": 0,
+        "new_fp": 0
+      },
+      "fit": 25965,
+      "threshold": -0.7909682805019933
+    },
+    {
+      "round": 5,
+      "old": {
+        "gold": 2017,
+        "full": 1946,
+        "fp": 356,
+        "lost": 19,
+        "gain": 9,
+        "negative": 4412,
+        "new_fp": 54
+      },
+      "dev": {
+        "gold": 297,
+        "full": 236,
+        "fp": 149,
+        "lost": 3,
+        "gain": 27,
+        "negative": 623,
+        "new_fp": 2
+      },
+      "replay": {
+        "gold": 150,
+        "full": 60,
+        "fp": 0,
+        "lost": 0,
+        "gain": 26,
+        "negative": 0,
+        "new_fp": 0
+      },
+      "fit": 26533,
+      "threshold": -0.7429014019784279
+    },
+    {
+      "round": 6,
+      "old": {
+        "gold": 2017,
+        "full": 1946,
+        "fp": 356,
+        "lost": 21,
+        "gain": 11,
+        "negative": 4412,
+        "new_fp": 68
+      },
+      "dev": {
+        "gold": 297,
+        "full": 242,
+        "fp": 142,
+        "lost": 3,
+        "gain": 33,
+        "negative": 623,
+        "new_fp": 1
+      },
+      "replay": {
+        "gold": 180,
+        "full": 71,
+        "fp": 0,
+        "lost": 0,
+        "gain": 33,
+        "negative": 0,
+        "new_fp": 0
+      },
+      "fit": 27094,
+      "threshold": -0.6675057062058809
+    },
+    {
+      "round": 7,
+      "old": {
+        "gold": 2017,
+        "full": 1942,
+        "fp": 356,
+        "lost": 26,
+        "gain": 12,
+        "negative": 4412,
+        "new_fp": 73
+      },
+      "dev": {
+        "gold": 297,
+        "full": 245,
+        "fp": 126,
+        "lost": 4,
+        "gain": 37,
+        "negative": 623,
+        "new_fp": 1
+      },
+      "replay": {
+        "gold": 210,
+        "full": 86,
+        "fp": 0,
+        "lost": 1,
+        "gain": 43,
+        "negative": 0,
+        "new_fp": 0
+      },
+      "fit": 27642,
+      "threshold": -0.5720737052622518
+    },
+    {
+      "round": 8,
+      "old": {
+        "gold": 2017,
+        "full": 1940,
+        "fp": 356,
+        "lost": 28,
+        "gain": 12,
+        "negative": 4412,
+        "new_fp": 80
+      },
+      "dev": {
+        "gold": 297,
+        "full": 243,
+        "fp": 118,
+        "lost": 7,
+        "gain": 38,
+        "negative": 623,
+        "new_fp": 2
+      },
+      "replay": {
+        "gold": 240,
+        "full": 104,
+        "fp": 0,
+        "lost": 1,
+        "gain": 54,
+        "negative": 0,
+        "new_fp": 0
+      },
+      "fit": 28197,
+      "threshold": -0.4960727712483582
+    },
+    {
+      "round": 9,
+      "old": {
+        "gold": 2017,
+        "full": 1937,
+        "fp": 356,
+        "lost": 32,
+        "gain": 13,
+        "negative": 4412,
+        "new_fp": 87
+      },
+      "dev": {
+        "gold": 297,
+        "full": 246,
+        "fp": 107,
+        "lost": 6,
+        "gain": 40,
+        "negative": 623,
+        "new_fp": 2
+      },
+      "replay": {
+        "gold": 269,
+        "full": 122,
+        "fp": 0,
+        "lost": 0,
+        "gain": 64,
+        "negative": 0,
+        "new_fp": 0
+      },
+      "fit": 28751,
+      "threshold": -0.4378144996423318
+    },
+    {
+      "round": 10,
+      "old": {
+        "gold": 2017,
+        "full": 1924,
+        "fp": 356,
+        "lost": 42,
+        "gain": 10,
+        "negative": 4412,
+        "new_fp": 97
+      },
+      "dev": {
+        "gold": 297,
+        "full": 246,
+        "fp": 104,
+        "lost": 6,
+        "gain": 40,
+        "negative": 623,
+        "new_fp": 2
+      },
+      "replay": {
+        "gold": 298,
+        "full": 146,
+        "fp": 0,
+        "lost": 0,
+        "gain": 78,
+        "negative": 0,
+        "new_fp": 0
+      },
+      "fit": 29315,
+      "threshold": -0.3255940631958162
+    }
+  ],
+  "selected": 7,
+  "gate": {
+    "votes": 3,
+    "margin": 7.4
+  },
+  "stats": {
+    "gained": 0,
+    "calls_saved": 73,
+    "trials": 14,
+    "purity_floor": 97
+  },
+  "parent": "0839e1f5da548c3b0fc2a4a44af7aaaeea762677a9a9158944b5f3571cc4f9f1",
+  "sha": "8c37b374b60f335cb8294622a5cc63ed3a5cac790515b0cbeae8cd35f40f3241",
+  "holdout": 7349,
+  "prior_old": {
+    "gold": 2017,
+    "full": 1956,
+    "fp": 356,
+    "lost": 0,
+    "gain": 0,
+    "negative": 4412,
+    "new_fp": 0
+  },
+  "prior_extra": {
+    "gold": 297,
+    "full": 212,
+    "fp": 178,
+    "lost": 0,
+    "gain": 0,
+    "negative": 623,
+    "new_fp": 0
+  }
+}

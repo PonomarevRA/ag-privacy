@@ -1,0 +1,55 @@
+{
+  "cut": 0.5,
+  "dev": {
+    "labels": {
+      "organization": 2485,
+      "person": 2485,
+      "rest": 7455
+    },
+    "sources": {
+      "learn": 10035,
+      "old_panel": 675,
+      "parts": 1715
+    }
+  },
+  "dropped": {
+    "duplicate": 193,
+    "external": 80,
+    "replay_groups": 1490
+  },
+  "features": 19555,
+  "fit": {
+    "labels": {
+      "organization": 9942,
+      "person": 9942,
+      "rest": 29826
+    },
+    "sources": {
+      "learn": 40103,
+      "old_panel": 2625,
+      "parts": 6982
+    }
+  },
+  "indices_sha256": "6c666c430c68e939deb693b367e62f9dcc9d3bc797af42f2fbf67fe1dd233b32",
+  "inputs": {
+    "exclusions": "7cd0ce9b5b452e69b6de7dca9da36fb2a98fdd4ca593bd202be498e2f3e0b963",
+    "learn": "5d92d609ed4ccc2b44dd00fe9b9138df14e360f749fb2b05d135487dfb3beb15",
+    "old_panel": "b224420ae5e35bd30b6d21645b9f5bd38b0feeb6b3d41891c378b5d5c90de2da",
+    "parts": "937d82e1b3ae2ad000022ab8bff6a90730ceebcc3077603a68030a0e93ab2ab8"
+  },
+  "markers": 1082,
+  "model_bytes": 407867,
+  "seed": 63017,
+  "tuning": {
+    "max_person": 0.000261339723639488,
+    "panel_veto": {
+      "organization": 121,
+      "rest": 8
+    },
+    "veto": {
+      "organization": 2035,
+      "rest": 70
+    }
+  },
+  "weights_sha256": "e6221934894966813489c0f88cac6fcadfabd797556e31efc5b8aa25eef11d16"
+}

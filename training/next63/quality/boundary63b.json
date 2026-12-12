@@ -1,0 +1,12 @@
+{
+  "source_sha256": "b224420ae5e35bd30b6d21645b9f5bd38b0feeb6b3d41891c378b5d5c90de2da",
+  "model_sha256": "8046fa289fa45dc514c880e78727377b18c08d9981e82cc8048d80e37a2b8da0",
+  "parsed": 2400,
+  "positive_exact_spans": 480,
+  "negative": 1920,
+  "thresholds_changed": false,
+  "training_panels": [
+    "comma",
+    "reverse"
+  ]
+}

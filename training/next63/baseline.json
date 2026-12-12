@@ -1,0 +1,92 @@
+{
+  "metrics": {
+    "base": {
+      "full": 848,
+      "exact": 848,
+      "false_rows": 1156,
+      "predictions": 2004
+    },
+    "retain": {
+      "full": 876,
+      "exact": 876,
+      "false_rows": 1112,
+      "predictions": 1988
+    },
+    "all": {
+      "full": 867,
+      "exact": 867,
+      "false_rows": 1100,
+      "predictions": 1967
+    },
+    "fast_v3": {
+      "full": 533,
+      "exact": 533,
+      "false_rows": 1754,
+      "predictions": 2517
+    },
+    "surname_text": {
+      "full": 573,
+      "exact": 563,
+      "false_rows": 1781,
+      "predictions": 2654
+    }
+  },
+  "prose_only": {
+    "base": {
+      "full": 568,
+      "exact": 568,
+      "false_rows": 993,
+      "predictions": 1561
+    },
+    "retain": {
+      "full": 596,
+      "exact": 596,
+      "false_rows": 957,
+      "predictions": 1553
+    },
+    "all": {
+      "full": 596,
+      "exact": 596,
+      "false_rows": 957,
+      "predictions": 1553
+    },
+    "fast_v3": {
+      "full": 216,
+      "exact": 216,
+      "false_rows": 1099,
+      "predictions": 1545
+    },
+    "surname_text": {
+      "full": 256,
+      "exact": 246,
+      "false_rows": 1110,
+      "predictions": 1666
+    }
+  },
+  "fixture_sha256": "f11880225002d84cf2a5bd64ddc078b9703bd457e6906c081f8c094557acac4b",
+  "baseline": "AG-RuFIFIO-Next 63b Retain",
+  "tag": "ru-fifio-next-63b-preview.1",
+  "scope": "offline PERSON detection only",
+  "parent": "Next 62.4",
+  "selected_after_evaluation": true,
+  "github_comparator": "336ccedf5f0c116ce120c82e78de107256b1566b",
+  "inputs": {
+    "persons": 960,
+    "negatives": 3840,
+    "prose_persons": 640,
+    "prose_negatives": 2560
+  },
+  "default": {
+    "model": "models/candidate.json",
+    "early": true,
+    "org": true
+  },
+  "weights": {
+    "models/boundary63b.json": "def560625bb9a0484db68b4e16a3ce47d67257a91678b75e90f1298a4c0eede2",
+    "models/candidate.json": "4419698de3464614ea63121ab86aee0e9d776ac11bd663db620122f402876129",
+    "models/org63.json": "3f0c7cf43a913241a355788214c7f9254ded7246a078c89ffc8137f62c355003",
+    "models/window4.json": "1649f4464b576ed0889bd2703bbd3f9c0d5b7231a7e568e33da4eb2af25312a1",
+    "probe/Next/AG-RuFIFIO-Next.bin": "ed9fe1e96ca5e15dd501e13130c435fbeda167e998e2bda14287c0741e619fd8",
+    "probe/Next/AG-RuFIFIO-Next.head.bin": "0437c526eb01a38aac9fd33e5d1bd0059c7d589e1a928c29e1ca850d96010f0c"
+  }
+}

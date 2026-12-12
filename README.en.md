@@ -1,5 +1,7 @@
 # ag-privacy
 
+[AG-RuFIFIO-Next 63b Retain](training/next63/README.en.md) is the new offline PERSON benchmark baseline. [Preview scores](training/next63/baseline.json). Library defaults are unchanged.
+
 [AG-RuSurname + Fast v3](docs/ru-surname.en.md) detects inflected surnames in dialogue. [Comparison](docs/surname-comparison.md) · [CLI](tools/AgPrivacy.SpanFast/README.en.md)
 
 [Базовые профили и методика](docs/model-baselines.ru.md) · [Quality baselines and methodology](docs/model-baselines.en.md)
